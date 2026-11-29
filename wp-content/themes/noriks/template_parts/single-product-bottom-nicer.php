@@ -1952,28 +1952,12 @@ $red_faq = array(
 $is_kneeheat = ( function_exists('noriks_is_type') && noriks_is_type('kneeheat') );
 $kneeheat_faq = array(
   array(
-    'questioon' => 'Jak přístroj vlastně funguje?',
-    'answer'    => 'Teplo do <strong>42 °C</strong> rozšiřuje cévy a usnadňuje přísun krve do hlubší tkáně. Rytmická vzduchová komprese vytlačuje nahromaděnou tekutinu a přivádí čerstvou krev a vibrace <strong>60 Hz</strong> uvolňují ztuhlost kolem kloubu. Všechny tři terapie fungují současně.',
-  ),
-  array(
-    'questioon' => 'Na jaké potíže je určený?',
-    'answer'    => 'Na chronické, postupně vzniklé potíže — ztuhlé, bolestivé nebo oteklé koleno, které se objevuje s věkem a zátěží. Při čerstvém zranění, nedávné operaci nebo poruchách krevního oběhu se nejprve poraďte s lékařem.',
-  ),
-  array(
     'questioon' => 'Jak dlouho trvá jedno sezení?',
     'answer'    => '<strong>12 minut.</strong> Přístroj se spouští jedním tlačítkem a na konci sezení se sám zastaví.',
   ),
   array(
-    'questioon' => 'Kdy pocítím rozdíl?',
-    'answer'    => 'Mnozí cítí, že je koleno uvolněnější už po prvním sezení. Znatelnější změna obvykle přichází po <strong>7 až 14 dnech</strong> každodenního používání.',
-  ),
-  array(
     'questioon' => 'Mohu ho používat na obě kolena?',
-    'answer'    => 'Ano. Bandáž sedí na levou i pravou nohu — pokud vás trápí obě, spusťte sezení na každé.',
-  ),
-  array(
-    'questioon' => 'Čím se liší od přístroje TENS nebo termoforu?',
-    'answer'    => 'TENS překrývá signál bolesti a termofor ohřívá jen povrch a za pár minut vychladne. KneeHeat spojuje dlouhotrvající teplo, kompresi a vibrace, aby působil na hlubší tkáň.',
+    'answer'    => 'Ano. Bandáž sedí na levou i pravou nohu.',
   ),
   array(
     'questioon' => 'Je potřeba ho nabíjet?',

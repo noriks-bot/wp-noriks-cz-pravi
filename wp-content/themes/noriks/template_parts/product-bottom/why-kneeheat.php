@@ -1,10 +1,8 @@
 <?php
 /**
- * product-bottom: NORIKS KneeHeat — grijac, kompresija i masaza koljena (orto-kneeheat) — trg CZ.
- *
- * Sve sekcije su LIJEVO/DESNO (slika + tekst), po referentnoj stranici
- * (getmendable.com / Knee Triple Therapy Recovery System). Nikad slika na sredini.
- * Recenzije i FAQ renderira zajednicki reviews.php.
+ * product-bottom: NORIKS KneeHeat — grijac i masaza koljena (orto-kneeheat).
+ * Sekcije LIJEVO/DESNO (slika + tekst). Bez zdravstvenih tvrdnji (29. 11. 2026).
+ * Recenzije i FAQ renderira zajednicki dio stranice.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -30,7 +28,7 @@ $kh_img = function( $file, $alt ) use ( $kh, $kh_path ) {
 <section class="nkh-sec nkh-light">
   <div class="nkh-wrap">
     <p class="nkh-eyebrow nkh-center">Jak to funguje</p>
-    <h2 class="nkh-h2 nkh-center">Úleva ve 3 jednoduchých krocích</h2>
+    <h2 class="nkh-h2 nkh-center">3 jednoduché kroky</h2>
     <p class="nkh-lead nkh-center">Bez nastavování, bez aplikace, bez složité rutiny. Nasaďte, stiskněte tlačítko a pokračujte ve dni.</p>
     <div class="nkh-steps3">
       <div class="nkh-step3">
@@ -44,7 +42,7 @@ $kh_img = function( $file, $alt ) use ( $kh, $kh_path ) {
         <?php echo $kh_vid( 'kh-step-2.mp4', 'kh-step-2.jpg', 'Spuštění sezení jedním tlačítkem' ); ?>
         <div class="nkh-step3-txt">
           <p class="nkh-step3-h"><span>2</span> Stiskněte tlačítko</p>
-          <p>Jedno tlačítko spustí všechny tři terapie — teplo, kompresi a vibrace — přesně na 12 minut.</p>
+          <p>Jedno tlačítko spustí ohřev a vibrace — přesně na 12 minut.</p>
         </div>
       </div>
       <div class="nkh-step3">
@@ -58,45 +56,13 @@ $kh_img = function( $file, $alt ) use ( $kh, $kh_path ) {
   </div>
 </section>
 
-<!-- 2) Zacaran krug — video -->
-<section class="nkh-sec nkh-white">
-  <div class="nkh-wrap nkh-row">
-    <div class="nkh-media"><?php echo $kh_vid( 'kh-vid-bol.mp4', 'kh-vid-bol.jpg', 'Bolest a ztuhlost kolena' ); ?></div>
-    <div class="nkh-copy">
-      <h2 class="nkh-h2">Přerušte začarovaný kruh. Vaše koleno je připravené na skutečnou úlevu.</h2>
-      <p>Tupá bolest, ztuhlost při vstávání, opatrný krok před scházením ze schodů — to jsou signály tkáně, která léta potichu hladoví. Odpovědí není další tabletka, ale obnovení průtoku krve v kloubu.</p>
-      <ul class="nkh-tri">
-        <li><strong>12 minut denně:</strong> obnovení průtoku a uvolnění napětí, bez tablet.</li>
-        <li><strong>Obnova a regenerace:</strong> teplo rozšiřuje cévy, komprese vyplavuje otok, vibrace uvolňují ztuhlost — vše v jednom sezení.</li>
-        <li><strong>Pohyb bez počítání:</strong> schody bez plánování, dřep na zahradě, vnouče v náručí.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- Osjetite razliku — video desno -->
-<section class="nkh-sec nkh-light">
-  <div class="nkh-wrap nkh-row">
-    <div class="nkh-copy">
-      <h2 class="nkh-h2">Pocítíte rozdíl: trvalá úleva začíná dnes</h2>
-      <p>Ne krátkodobý klid, ale změna, kterou zaznamenáte. <strong>Většina uživatelů pocítí skutečný rozdíl během prvních 7 až 14 dní</strong> pravidelného používání. Ranní ztuhlost povoluje a scházení ze schodů přestává být počítáním.</p>
-      <ul class="nkh-tri">
-        <li><strong>Méně ztuhlosti a tlaku:</strong> snižuje napětí a otok, které udržují potíže.</li>
-        <li><strong>Lepší krevní oběh:</strong> obnovuje průtok v hlubší tkáni kolena — tam, kde problém skutečně vzniká.</li>
-        <li><strong>Vše doma:</strong> bez docházení na terapie a bez čekání na termín.</li>
-      </ul>
-    </div>
-    <div class="nkh-media"><?php echo $kh_vid( 'kh-vid-zglob.mp4', 'kh-vid-zglob.jpg', 'Kolenní kloub' ); ?></div>
-  </div>
-</section>
-
-<!-- Pametna tehnologija — video lijevo -->
+<!-- 2) Toplina i vibracija — video lijevo -->
 <section class="nkh-sec nkh-white">
   <div class="nkh-wrap nkh-row">
     <div class="nkh-media"><?php echo $kh_vid( 'kh-vid-led.mp4', 'kh-vid-led.jpg', 'Vyhřívací prvky v bandáži' ); ?></div>
-        <div class="nkh-copy">
-      <h2 class="nkh-h2">Chytrá technologie pro hlubší tkáň</h2>
-      <p>Přizpůsobte NORIKS KneeHeat svému kolenu: <strong>3 stupně tepla</strong>, <strong>3 režimy vibrací</strong> a <strong>cyklická komprese</strong>. Bez kabelu, jedno tlačítko, dvanáct minut.</p>
+    <div class="nkh-copy">
+      <h2 class="nkh-h2">Teplo a vibrace podle vás</h2>
+      <p>Přizpůsobte si NORIKS KneeHeat: <strong>3 stupně tepla</strong> a <strong>3 režimy vibrací</strong>. Bez kabelu, jedno tlačítko, dvanáct minut.</p>
       <ul class="nkh-tri">
         <li><strong>Vždy připravený:</strong> bezdrátový provoz a nabíjení přes USB-C kabel.</li>
         <li><strong>Přenosný:</strong> je lehký a vejde se do tašky — používejte ho, kdekoli jste.</li>
@@ -106,69 +72,35 @@ $kh_img = function( $file, $alt ) use ( $kh, $kh_path ) {
   </div>
 </section>
 
-
-<!-- 2) Trostruka metoda — slika desno -->
+<!-- 3) Znacajke uredaja — slika desno -->
 <section class="nkh-sec nkh-light">
   <div class="nkh-wrap nkh-row">
-    <div class="nkh-copy">
-      <h2 class="nkh-h2">Tři terapie v jednom sezení</h2>
-      <p>Ohřev, komprese a vibrace nefungují jedno po druhém, ale současně — proto jedno sezení trvá jen 12 minut.</p>
-      <ul class="nkh-tri">
-        <li><strong>Teplo do 42 °C</strong> rozšiřuje cévy a změkčuje ztuhlou tkáň kolem kloubu.</li>
-        <li><strong>Vzduchová komprese</strong> rytmicky stlačuje a povoluje, vytlačuje nahromaděnou tekutinu a přivádí čerstvou krev.</li>
-        <li><strong>Vibrační masáž 60 Hz</strong> uvolňuje napětí a ztuhlost, která drží koleno „zamčené".</li>
-      </ul>
-      <p class="nkh-note">Na rozdíl od přístrojů TENS, které jen překrývají signál bolesti, KneeHeat působí na hlubší tkáň.</p>
-    </div>
-    <div class="nkh-media nkh-graf"><?php echo $kh_img( 'kh-04-metoda.jpg', 'Trojitá metoda: teplo, komprese a vibrace' ); ?></div>
-  </div>
-</section>
-
-
-<!-- 4) Značajke uređaja — slika desno -->
-<section class="nkh-sec nkh-white">
-  <div class="nkh-wrap nkh-row">
-    <div class="nkh-media nkh-graf"><?php echo $kh_img( 'kh-11-znacajke.jpg', 'Vlastnosti přístroje NORIKS KneeHeat' ); ?></div>
     <div class="nkh-copy">
       <h2 class="nkh-h2">Vyrobený k nošení, ne do šuplíku</h2>
       <p>Ovládací panel je na vnější straně, na dosah ruky: <strong>jeden dotyk mění stupeň tepla</strong>, druhý režim vibrací. Žádné menu ani aplikace, kterou je třeba hledat ve tmě.</p>
       <p>Bandáž se zapíná na dva pásky, takže pevnost si volíte sami — volněji, když sedíte, pevněji, když chodíte po domě. Přístroj pak zůstává na místě a neotáčí se kolem nohy.</p>
       <p class="nkh-strong">Je bezdrátový a nabíjí se USB-C kabelem; jedno nabití vydrží na více sezení, takže jde s vámi do práce i na cesty.</p>
     </div>
+    <div class="nkh-media nkh-graf"><?php echo $kh_img( 'kh-11-znacajke.jpg', 'Vlastnosti přístroje NORIKS KneeHeat' ); ?></div>
   </div>
 </section>
 
-<!-- 5) Što je u paketu — slika lijevo -->
-<section class="nkh-sec nkh-light">
+<!-- 4) Sto je u paketu — slika lijevo -->
+<section class="nkh-sec nkh-white">
   <div class="nkh-wrap nkh-row">
+    <div class="nkh-media nkh-graf"><?php echo $kh_img( 'kh-13-dodaci.jpg', 'Obsah balení NORIKS KneeHeat' ); ?></div>
     <div class="nkh-copy">
       <h2 class="nkh-h2">Co dostanete v balení</h2>
       <ul class="nkh-pack">
-        <li><strong>Přístroj NORIKS KneeHeat</strong> — bandáž s ohřevem, kompresí a vibracemi</li>
+        <li><strong>Přístroj NORIKS KneeHeat</strong> — bandáž s ohřevem a vibracemi</li>
         <li><strong>Opletený USB-C kabel</strong> k nabíjení</li>
         <li><strong>Prodlužovací pásek</strong> pro větší obvody nohy</li>
         <li><strong>2 roky záruka na výměnu</strong></li>
       </ul>
     </div>
-    <div class="nkh-media nkh-graf"><?php echo $kh_img( 'kh-07-unboxing-h.jpg', 'Obsah balení NORIKS KneeHeat' ); ?></div>
   </div>
 </section>
 
-
-<!-- 7) Liječnik — slika desno -->
-<section class="nkh-sec nkh-white">
-  <div class="nkh-wrap nkh-row">
-    <div class="nkh-media nkh-graf"><?php echo $kh_img( 'kh-02-lijecnik.jpg', 'Doporučení ortopeda' ); ?></div>
-    <div class="nkh-copy">
-      <h2 class="nkh-h2">Vytvořeno pro každodenní pohodlí a pohyb</h2>
-      <p class="nkh-quote">„U chronických potíží s kolenem po 45. roce se nejvíce vyplatí to, co lidé mohou dělat každý den doma. Teplo, komprese a vibrace společně obnovují průtok v tkáni — a to je základ, na kterém funguje všechno ostatní.”</p>
-      <p class="nkh-sign">MUDr. Marek Kovář, ortoped</p>
-    </div>
-  </div>
-</section>
-
-<!-- 8) Dodaci i jamstvo — slika lijevo -->
-<!-- 9) Jamstvo — slika desno -->
 <style>
 .nkh-sec { padding: 46px 0; }
 .nkh-light { background: #f3f0ea; color: #1f2a37; }

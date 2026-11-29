@@ -130,12 +130,6 @@ function noriks_manuals_list() {
             'sub'   => 'Pro spaní na boku: drží kolena a boky v linii, s nastavitelným páskem, který jej udrží na místě celou noc.',
         ),
         array(
-            'file'  => 'noriks-kneeheat.pdf',
-            'sku'   => 'NORIKS-KNEEHEAT',
-            'title' => 'NORIKS KneeHeat — ohřev, komprese a masáž kolena',
-            'sub'   => 'Tři terapie v jednom sezení: teplo do 42 °C, vzduchová komprese a vibrace 60 Hz. Sezení trvá 12 minut.',
-        ),
-        array(
             'file'  => 'noriks-mamafit.pdf',
             'sku'   => 'NORIKS-SLIM-2',
             'title' => 'NORIKS MamaFit — poporodní kompresní kalhotky 360°',
