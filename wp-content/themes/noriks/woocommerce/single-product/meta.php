@@ -546,7 +546,7 @@ $is_mixed_bundle = has_term( array( 'sady','orto-starter','orto-majica-bokserica
 
          <?php elseif( function_exists('noriks_is_type') && noriks_is_type('kneeheat', $current_product_id) ): ?>
 
-                <strong>NORIKS KneeHeat</strong> je bandáž na koleno s ohřevem do 42 °C a vibrační masáží 60 Hz.<br><br>Program trvá 12 minut a spouští se jedním tlačítkem — bez aplikace, bez nastavování a bez kabelu. K dispozici jsou 3 stupně tepla a 3 režimy vibrací.<br><br>Bandáž má ergonomický tvar a drží nastavitelnými pásky; sedí na levé i pravé koleno a v balení je i prodlužovací pásek pro větší obvody. Látka na kůži je měkká a prodyšná.<br><br>Přístroj se nabíjí přiloženým USB-C kabelem a jedno nabití vydrží na více sezení. K přístroji dostanete 2 roky záruku na výměnu.
+                <strong>NORIKS KneeHeat</strong> je bandáž na koleno, která v jednom sezení spojuje tři terapie: teplo do 42 °C, vzduchovou kompresi a vibrační masáž 60 Hz. Teplo rozšiřuje cévy a usnadňuje přísun krve do hlubší tkáně, rytmická komprese vytlačuje nahromaděnou tekutinu a vibrace uvolňují ztuhlost kolem kloubu.<br><br>Sezení trvá 12 minut a spouští se jedním tlačítkem — bez aplikace, bez nastavování a bez kabelu. K dispozici jsou 3 stupně tepla a 3 režimy vibrací, takže intenzitu přizpůsobíte dni a potížím.<br><br>Bandáž má ergonomický tvar a drží nastavitelnými pásky; sedí na levé i pravé koleno a v balení je i prodlužovací pásek pro větší obvody. Látka na kůži je měkká a prodyšná.<br><br>Přístroj se nabíjí přiloženým USB-C kabelem a jedno nabití vydrží na více sezení. K přístroji dostanete 2 roky záruku na výměnu.
 
          <?php elseif( function_exists('noriks_is_type') && noriks_is_type('red', $current_product_id) ): ?>
 
@@ -980,6 +980,7 @@ Boxerky NORIKS jsou vyrobeny z prvotřídní směsi 95 % modalu a 5 % elastanu, 
         'tradesman' => array( 'noriks-tradesman.pdf', 'NORIKS Tradesman — pracovní ponožky s polstrováním a oporou klenby' ),
         'bowl' => array( 'noriks-bowl.pdf', 'NORIKS Bowl — ortopedická miska pro psy se sklonem 15°' ),
         'cloud' => array( 'noriks-cloud.pdf', 'NORIKS Cloud — ortopedický polštář mezi kolena' ),
+        'kneeheat' => array( 'noriks-kneeheat.pdf', 'NORIKS KneeHeat — ohřev, komprese a masáž kolena' ),
         'mamafit' => array( 'noriks-mamafit.pdf', 'NORIKS MamaFit — poporodní kompresní kalhotky 360°' ),
         'snug' => array( 'noriks-snug.pdf', 'NORIKS Snug — polštář pro celé tělo ve tvaru písmene S' ),
         'hyd' => array( 'noriks-hyd.pdf', 'NORIKS HYD — láhev na vodíkovou vodu s PEM elektrolýzou' ),
