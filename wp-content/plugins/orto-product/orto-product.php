@@ -495,6 +495,15 @@ function gck_render_bundle_selector() {
     $gck_offer_badges = has_term( array( 'orto-cloath', 'orto-cloud' ), 'product_cat', $product_id )
         ? array( 1 => 'NEJPRODÁVANĚJŠÍ', 2 => 'NEJLEPŠÍ CENA' )
         : array();
+    // NORIKS ShiftClog + ShapeShorts (Dejan 30.11.): premium kartice ponud kot na HR - slicica izdelka,
+    // opisni naslov (tekst_1), vrstica s prihrankom, znacka nad 3. kartico; izbirnika velikost + boja pod izdelkom.
+    $gck_premium_cards = has_term( array( 'orto-shiftclog', 'orto-shapeshorts' ), 'product_cat', $product_id );
+    $gck_offer_imgs    = array();
+    if ( $gck_premium_cards ) {
+        $gck_thumb = get_the_post_thumbnail_url( $product_id, 'woocommerce_thumbnail' );
+        if ( $gck_thumb ) { $gck_offer_imgs = array( $gck_thumb, $gck_thumb, $gck_thumb ); }
+        $gck_offer_badges = array( 2 => 'NEJLEPŠÍ NABÍDKA' );
+    }
     $gck_no_attrs    = has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-winecooler', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-ortopedski-jastuk' ), 'product_cat', $product_id );
     $gck_single_size = has_term( array( 'orto-ortopas', 'orto-kidsnest' ), 'product_cat', $product_id );
     // Samo boja (brez velicine): NORIKS Snug — sicer bi pogoj "manj kot dve lastnosti" izbirnik zavrnil.
@@ -1449,6 +1458,80 @@ function gck_render_bundle_selector() {
     </style>
     <?php endif; ?>
 
+    <?php if ( $gck_premium_cards ) : ?>
+    <style>
+      /* Premium kartice ponud kot HR (Dejan 30.11., ShiftClog + ShapeShorts): slicica izdelka, opisni naslov, prihranek, cena desno. */
+      #bundle-selector label.bundle-option.gck-prem {
+          display: grid !important;
+          grid-template-columns: auto 64px minmax(0,1fr) auto;
+          grid-template-rows: auto auto;
+          column-gap: 12px; row-gap: 0; align-items: center;
+          padding: 14px 16px !important;
+          border: 2px solid #ece4e4 !important; background: #fff !important; border-radius: 14px !important;
+          box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      }
+      #bundle-selector label.bundle-option.gck-prem.active {
+          border-color: #c3192a !important; background: #fff7f7 !important;
+          box-shadow: 0 0 0 3px rgba(195,25,42,.08);
+      }
+      #bundle-selector label.gck-prem > input[type="radio"] { grid-column: 1; grid-row: 1 / span 2; align-self: center !important; accent-color: #c3192a; margin: 0 !important; }
+      #bundle-selector label.gck-prem .gck-offer-img {
+          grid-column: 2; grid-row: 1 / span 2; align-self: center !important;
+          width: 64px; height: 64px; object-fit: contain; display: block;
+          background: #fff; border-radius: 10px; border: 1px solid #f0e6e6;
+      }
+      #bundle-selector label.gck-prem .gck-offer-head {
+          grid-column: 3; grid-row: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.2; margin: 0 !important;
+      }
+      #bundle-selector label.gck-prem .bundle-option-title { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; color: #141414; }
+      #bundle-selector label.gck-prem .gck-offer-prices { display: inline-flex; align-items: center; margin: 0 !important; }
+      #bundle-selector label.gck-prem .gck-per-chip,
+      #bundle-selector label.gck-prem .gck-hl-break,
+      #bundle-selector label.gck-prem > br { display: none !important; }
+      #bundle-selector label.gck-prem .gck-discount-badge { margin: 0 !important; }
+      #bundle-selector label.gck-prem .gck-offer-sub {
+          grid-column: 3; grid-row: 2; display: flex !important; flex-direction: column; gap: 1px;
+          margin: 3px 0 0 !important; font-size: 13px; line-height: 1.3; color: #555 !important; font-weight: 500;
+      }
+      #bundle-selector label.gck-prem .gck-offer-save { color: #1f8a4c; font-weight: 700; font-size: 13px; }
+      #bundle-selector label.gck-prem .bundle-total-line {
+          grid-column: 4; grid-row: 1 / span 2;
+          display: flex !important; flex-direction: column; align-items: flex-end; gap: 2px;
+          margin: 0 !important; text-align: right;
+      }
+      #bundle-selector label.gck-prem .bundle-total-line .line-total { font-size: 20px; font-weight: 800; color: #141414; order: 1; }
+      #bundle-selector label.gck-prem .bundle-total-line .gck-regular-price { font-size: 14px; color: #9aa3ad; text-decoration: line-through; margin: 0 !important; order: 2; }
+      #bundle-selector label.gck-prem .bundle-total-line > span:not(.line-total):not(.gck-regular-price) { display: none !important; }
+      /* izbirniki (velicina/boja) v izbrani kartici cez celo sirino pod vsebino */
+      #bundle-selector label.gck-prem .bundle-pairs { grid-column: 2 / -1; grid-row: 3; margin: 10px 0 0 !important; }
+      #bundle-selector label.gck-prem .bundle-pairs:empty { display: none !important; }
+      #bundle-selector label.gck-prem .bundle-pairs > small { display: none !important; }
+      #bundle-selector label.gck-prem ~ label.gck-prem { margin-top: 20px !important; }
+      #bundle-selector label.gck-prem .gck-popular-badge,
+      #bundle-selector label.gck-prem .gck-popular-badge-2 {
+          position: absolute !important; top: 0 !important; right: 18px !important; left: auto !important; bottom: auto !important; margin: 0 !important;
+          transform: translateY(-50%) !important;
+          display: inline-flex !important; align-items: center; justify-content: center;
+          padding: 0 12px !important; height: 24px !important; line-height: 1 !important;
+          font-size: 11px !important; font-weight: 800 !important; letter-spacing: .02em !important;
+          border-radius: 999px !important; white-space: nowrap; z-index: 3;
+          background: #c3192a !important; color: #fff !important;
+      }
+      #bundle-selector label.gck-prem:has(.gck-popular-badge),
+      #bundle-selector label.gck-prem:has(.gck-popular-badge-2) { padding-top: 18px !important; }
+      @media (max-width: 560px) {
+          #bundle-selector label.bundle-option.gck-prem { grid-template-columns: auto 52px minmax(0,1fr) auto; column-gap: 10px; padding: 12px 12px !important; }
+          #bundle-selector label.gck-prem .gck-offer-img { width: 52px; height: 52px; }
+          #bundle-selector label.gck-prem .bundle-option-title { font-size: 15px; }
+          #bundle-selector label.gck-prem .gck-offer-sub,
+          #bundle-selector label.gck-prem .gck-offer-save { font-size: 13px; }
+          #bundle-selector label.gck-prem .bundle-total-line .line-total { font-size: 17px; }
+          #bundle-selector label.gck-prem .bundle-total-line .gck-regular-price { font-size: 12.5px; }
+          #bundle-selector label.gck-prem .bundle-pairs { grid-column: 1 / -1; }
+      }
+    </style>
+    <?php endif; ?>
+
     <?php if ( has_term( array( 'orto-shiftclog' ), 'product_cat', $product_id ) ) : ?>
     <style>
       /* NORIKS ShiftClog: barva crna/bez/krem (barve originala) kot krogci + velikost (XS-2XL po stevilki cevlja), kot HR. */
@@ -1931,7 +2014,7 @@ function gck_render_bundle_selector() {
                 : 0;
         ?>
             <label style="position: relative; <?php if ( ( ( $loop_index == 1 || $loop_index == 3 ) && ! $show_group_titles ) || ( ! empty( $gck_offer_badges ) && isset( $gck_offer_badges[ $loop_index ] ) ) ) : ?> margin-top: 25px;  <?php endif; ?>"
-                   class="bundle-option<?php echo $is_default ? ' active' : ''; ?>">
+                   class="bundle-option<?php echo $is_default ? ' active' : ''; ?><?php echo $gck_premium_cards ? ' gck-prem' : ''; ?>">
 
                 <?php if ( ! empty( $gck_offer_badges ) && isset( $gck_offer_badges[ $loop_index ] ) ) : ?>
                     <div class="gck-popular-badge gck-popular-badge--offer"><?php echo esc_html( $gck_offer_badges[ $loop_index ] ); ?></div>
@@ -1959,6 +2042,7 @@ function gck_render_bundle_selector() {
                     
   
 
+                <?php if ( ! empty( $gck_offer_imgs[ $loop_index ] ) ) : ?><img class="gck-offer-img" src="<?php echo esc_url( $gck_offer_imgs[ $loop_index ] ); ?>" alt="" loading="lazy" width="64" height="64"><?php endif; ?>
                 <span class="gck-offer-head"><span class="bundle-option-title"><?php echo esc_html( $data['title'] ); ?></span>
                 
                   <?php
@@ -1989,7 +2073,9 @@ function gck_render_bundle_selector() {
                 <?php endif; ?>
                 </span><!-- /.gck-offer-head -->
 
-                <?php if ( ! empty( $gck_offer_subs ) && isset( $gck_offer_subs[ $loop_index ] ) ) : ?>
+                <?php if ( $gck_premium_cards ) : $gck_save = (float) $data['regular'] - (float) $data['total']; ?>
+                  <span class="gck-offer-sub"><?php if ( $gck_save > 0 ) : ?><span class="gck-offer-save">Ušetříte <?php echo esc_html( number_format( $gck_save, 0, ',', ' ' ) . ' Kč' ); ?></span><?php endif; ?></span>
+                <?php elseif ( ! empty( $gck_offer_subs ) && isset( $gck_offer_subs[ $loop_index ] ) ) : ?>
                   <span class="gck-offer-sub"><?php echo esc_html( $gck_offer_subs[ $loop_index ] ); ?></span>
                 <?php endif; ?>
                 

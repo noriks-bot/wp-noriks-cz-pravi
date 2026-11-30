@@ -236,6 +236,8 @@ if ( ! function_exists( 'noriks_velikost_oznake' ) ) {
     function noriks_velikost_oznaka( $val, $product_id = null ) {
         $m = noriks_velikost_oznake( $product_id );
         $k = trim( (string) $val );
+        // ShiftClog (Dejan 30.11.): v izbirniku samo stevilke (36 do 37), brez XS/S/... oznake.
+        if ( isset( $m[ $k ] ) && function_exists( 'noriks_is_type' ) && noriks_is_type( 'shiftclog', $product_id ) ) { return $m[ $k ]; }
         return isset( $m[ $k ] ) ? $k . ' - ' . $m[ $k ] : $val;
     }
 }
