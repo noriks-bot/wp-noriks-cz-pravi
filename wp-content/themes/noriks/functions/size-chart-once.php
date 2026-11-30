@@ -24,6 +24,11 @@ if ( ! function_exists( 'noriks_size_chart_once' ) ) {
             get_template_part( 'template_parts/size-chart-slim' );
             return;
         }
+        // NORIKS ShapeShorts: tablica po obsegu pasu, XS-S - 4XL.
+        if ( function_exists( 'noriks_is_type' ) && noriks_is_type( 'shapeshorts' ) ) {
+            get_template_part( 'template_parts/size-chart-shapeshorts' );
+            return;
+        }
         // NORIKS ShiftClog: tablica po broju cipele (EU), XS-2XL.
         if ( function_exists( 'noriks_is_type' ) && noriks_is_type( 'shiftclog' ) ) {
             get_template_part( 'template_parts/size-chart-shiftclog' );
