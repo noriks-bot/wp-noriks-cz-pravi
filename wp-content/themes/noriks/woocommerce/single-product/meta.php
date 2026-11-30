@@ -1067,6 +1067,8 @@ Boxerky NORIKS jsou vyrobeny z prvotřídní směsi 95 % modalu a 5 % elastanu, 
         'snug' => array( 'noriks-snug.pdf', 'NORIKS Snug — polštář pro celé tělo ve tvaru písmene S' ),
         'hyd' => array( 'noriks-hyd.pdf', 'NORIKS HYD — láhev na vodíkovou vodu s PEM elektrolýzou' ),
         'winecooler' => array( 'noriks-winecooler.pdf', 'NORIKS WineCooler — chladič vína s nálevkou' ),
+        'shiftclog' => array( 'noriks-shiftclog.pdf', 'NORIKS ShiftClog — pracovní pantofle s měkkou podrážkou' ),
+        'shapeshorts' => array( 'noriks-shapeshorts.pdf', 'NORIKS ShapeShorts — pánské kompresní šortky s vysokým pasem' ),
     );
     $noriks_manual = null;
     if ( function_exists('noriks_is_type') ) {
