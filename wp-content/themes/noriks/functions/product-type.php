@@ -60,6 +60,8 @@ function noriks_product_type_map() : array {
         'slabproof'                => array( 'orto-slabproof', 'slabproof' ),
         // NORIKS Tradesman — radne carape s jastucenjem (boja + velicina).
         'tradesman'                => array( 'orto-tradesman' ),
+        // NORIKS ShiftClog — radne klompe s mekanim donom (boja + velicina XS-2XL po broju cipele).
+        'shiftclog'                => array( 'orto-shiftclog' ),
         // NORIKS Slim — oblikujuce gacice visokog struka (boja + velicina).
         'mamafit'                     => array( 'orto-mamafit' ),
         'slim'                     => array( 'orto-slim', 'slim' ),
@@ -233,5 +235,19 @@ if ( ! function_exists( 'noriks_velikost_oznake' ) ) {
         $m = noriks_velikost_oznake( $product_id );
         $k = trim( (string) $val );
         return isset( $m[ $k ] ) ? $k . ' - ' . $m[ $k ] : $val;
+    }
+}
+
+if ( ! function_exists( 'noriks_shiftclog_sizes' ) ) {
+    /** NORIKS ShiftClog: velicina po broju cipele (EU), kot HR. */
+    function noriks_shiftclog_sizes() {
+        return array(
+            array( 'XS', '36 – 37' ),
+            array( 'S', '38 – 39' ),
+            array( 'M', '40 – 41' ),
+            array( 'L', '42 – 43' ),
+            array( 'XL', '44 – 45' ),
+            array( '2XL', '46 – 47' ),
+        );
     }
 }

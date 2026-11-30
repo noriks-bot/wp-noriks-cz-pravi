@@ -224,6 +224,23 @@ $is_mixed_bundle = has_term( array( 'sady','orto-starter','orto-majica-bokserica
 <!-- my thre icons content -->
 
 
+<?php if ( function_exists('noriks_is_type') && noriks_is_type('shiftclog', $current_product_id) ) : // ShiftClog: ikone klomp namesto ikon oblacil (pristajanje/zracnost), kot HR
+  $nsc_ik = get_template_directory_uri() . '/img/shiftclog/'; ?>
+<div class="features">
+    <div class="feature-card">
+      <img src="<?php echo esc_url( $nsc_ik . 'ikona-1.svg' ); ?>" alt="">
+      <p>Měkká podrážka</p>
+    </div>
+    <div class="feature-card">
+      <img src="<?php echo esc_url( $nsc_ik . 'ikona-2.svg' ); ?>" alt="">
+      <p>Široká špička</p>
+    </div>
+    <div class="feature-card">
+      <img src="<?php echo esc_url( $nsc_ik . 'ikona-3.svg' ); ?>" alt="">
+      <p>Protiskluzová podrážka</p>
+    </div>
+  </div>
+<?php else : ?>
 <div class="features">
     <div class="feature-card">
       <img src="<?php echo get_field("singlepp_icon_img1","option"); ?>" alt="Perfect Fit">
@@ -238,6 +255,7 @@ $is_mixed_bundle = has_term( array( 'sady','orto-starter','orto-majica-bokserica
        <p><?php echo get_field("singlepp_icon_t3","option"); ?></p>
     </div>
   </div>
+<?php endif; // shiftclog ?>
 
 
 <style>
@@ -520,6 +538,10 @@ $is_mixed_bundle = has_term( array( 'sady','orto-starter','orto-majica-bokserica
 
                 <strong>NORIKS Slim</strong> jsou tvarující kalhotky s vysokým pasem. Široký pás přechází křížem přes břicho a pokračuje na boky a záda, takže komprese je rozložená kolem celého pasu, a ne stlačená do jedné linie.<br><br>Břicho je vyhlazené, pas vypadá užší a oblečení padne rovněji — bez záhybů nad kalhotami a bez okraje, který je vidět pod šaty.<br><br>Úplet je tenký, měkký a prodyšný, s elastickými síťovanými vsadkami a bavlněnou vložkou. Kalhotky se nerolují dolů a během dne nekloužou, takže si je ráno obléknete a do večera na ně zapomenete.<br><br>K dispozici jsou v šesti barvách (černá, tělová, tmavě modrá, fialová, fuchsiová a švestková) a ve velikostech od XS do 5XL. Velikost vybírejte podle obvodu pasu; pokud jste mezi dvěma velikostmi, vezměte si větší.
 
+         <?php elseif( function_exists('noriks_is_type') && noriks_is_type('shiftclog', $current_product_id) ): ?>
+
+                <?php global $product; $noriks_p = ( $product instanceof WC_Product ) ? $product : wc_get_product( get_the_ID() ); echo $noriks_p ? wp_kses_post( wpautop( $noriks_p->get_description() ) ) : ''; ?>
+
          <?php elseif( function_exists('noriks_is_type') && noriks_is_type('tradesman', $current_product_id) ): ?>
 
                 NORIKS Tradesman jsou silné pracovní ponožky z bambusu pro všechny, kdo celý den stojí a chodí v pracovních botách – na stavbě, ve skladu, v dílně nebo venku v zimě. Měkký polštář tlumí každý krok na betonu i zmrzlé zemi, zesílená pata a prsty vydrží tuhé boty a pásek pod klenbou s dvojitou manžetou drží ponožku na místě celou směnu.<br><br><strong>Složení:</strong> 56 % bambusového lyocelu, 38 % nylonu, 6 % elastanu – přirozeně odolné vůči nepříjemnému zápachu, odvádějí vlhkost a jsou velmi měkké na kůži. <strong>Provedení:</strong> 360° opora kotníku, pásek pod klenbou, polštář, síťované větrání, dvojitá manžeta s poutkem, zesílená pata. Výška: klasická, asi 18 cm od paty k okraji.<br><br><strong>Velikosti (velikost obuvi EU):</strong> 39–42, 43–45, 46–49. Barva: černá. <strong>Údržba:</strong> perte na studeno, sušte na vzduchu.<br><br>S NORIKS máte 30 dní na vrácení peněz, dopravu zdarma nad 1700 Kč a platbu na dobírku.
@@ -763,6 +785,34 @@ Boxerky NORIKS jsou vyrobeny z prvotřídní směsi 95 % modalu a 5 % elastanu, 
             <p style="margin:14px 0 0;line-height:1.6;"><strong>Jak se změřit:</strong> krejčovský metr oviňte kolem nejužšího místa trupu, kousek nad pupíkem. Metr má být vodorovný a přiléhavý, ale ne natěsno.</p>
           </div>
 
+    <?php elseif( function_exists('noriks_is_type') && noriks_is_type('shiftclog', $current_product_id) ): ?>
+
+          <div class="noriks-size">
+            <p style="margin:0 0 14px;line-height:1.6;">Velikost vyberte podle svého <strong>čísla bot (EU)</strong>. Pantofle jsou unisex.</p>
+            <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+            <table style="width:100%;border-collapse:collapse;font-size:14px;">
+              <thead>
+                <tr style="background:#a9683f;color:#fff;">
+                  <th style="padding:9px 8px;text-align:left;">Velikost</th>
+                  <th style="padding:9px 8px;text-align:left;">Číslo bot (EU)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ( noriks_shiftclog_sizes() as $i => $r ) :
+                  $bg = ( $i % 2 ) ? '#fdf8f5' : '#fff'; ?>
+                  <tr style="background:<?php echo $bg; ?>;border-bottom:1px solid #eee;">
+                    <?php foreach ( $r as $j => $c ) : ?>
+                    <td style="padding:9px 8px;<?php echo $j ? '' : 'font-weight:700;white-space:nowrap;'; ?>"><?php echo esc_html( $c ); ?></td>
+                    <?php endforeach; ?>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+            </div>
+            <p style="margin:12px 0 0;line-height:1.6;">Jste mezi dvěma velikostmi? Vezměte větší.</p>
+            <p style="margin:14px 0 0;line-height:1.6;">Pokud vám velikost nesedí, máte 30 dní na vrácení nebo výměnu.</p>
+          </div>
+
     <?php elseif( function_exists('noriks_is_type') && noriks_is_type('tradesman', $current_product_id) ): ?>
 
           <div class="noriks-size">
@@ -881,7 +931,7 @@ Boxerky NORIKS jsou vyrobeny z prvotřídní směsi 95 % modalu a 5 % elastanu, 
 
 
     <!-- 3 - savjeti za pranje-->
-    <?php if ( ( ! ( function_exists('noriks_is_type') && ( noriks_is_type('ortopas', $current_product_id) || noriks_is_type('bunion', $current_product_id) || noriks_is_type('fisiorest', $current_product_id) || noriks_is_type('norikshers', $current_product_id) || noriks_is_type('kidsnest', $current_product_id) || noriks_is_type('ortopedski-jastuk', $current_product_id) ) )  && ! ( function_exists('noriks_is_type') && noriks_is_type('kneefix', $current_product_id) || noriks_is_type('controlpro', $current_product_id) ) ) && ! ( function_exists('noriks_is_type') && noriks_is_type('tradesman', $current_product_id) ) ) : // žádné tipy na praní pro pás/bunion/fisiorest + norikshers + kidsnest + ortopedicky polstar ?>
+    <?php if ( ( ! ( function_exists('noriks_is_type') && ( noriks_is_type('ortopas', $current_product_id) || noriks_is_type('bunion', $current_product_id) || noriks_is_type('fisiorest', $current_product_id) || noriks_is_type('norikshers', $current_product_id) || noriks_is_type('kidsnest', $current_product_id) || noriks_is_type('ortopedski-jastuk', $current_product_id) ) )  && ! ( function_exists('noriks_is_type') && noriks_is_type('kneefix', $current_product_id) || noriks_is_type('controlpro', $current_product_id) ) ) && ! ( function_exists('noriks_is_type') && noriks_is_type('tradesman', $current_product_id) ) && ! ( function_exists('noriks_is_type') && noriks_is_type('shiftclog', $current_product_id) ) ) : // žádné tipy na praní pro pás/bunion/fisiorest + norikshers + kidsnest + ortopedicky polstar ?>
     <div class="accordion-item">
       <div class="accordion-header" onclick="toggleAccordion(this)">
         <h3><?php echo get_field("singlepp_acc_h_2","options"); ?></h3>
