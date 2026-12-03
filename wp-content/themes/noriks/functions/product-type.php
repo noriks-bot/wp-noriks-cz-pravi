@@ -214,7 +214,7 @@ if ( ! function_exists( 'noriks_velikost_oznake' ) ) {
             'kneesleeve'   => array( 'S' => 'obvod stehna 35 – 45 cm', 'M' => 'obvod stehna 46 – 50 cm', 'L' => 'obvod stehna 51 – 57 cm', 'XL' => 'obvod stehna 58 – 63 cm', '2XL' => 'obvod stehna 64 – 69 cm', '3XL' => 'obvod stehna 70 – 75 cm' ),
             'shiftclog'    => array( 'XS' => '36 – 37', 'S' => '38 – 39', 'M' => '40 – 41', 'L' => '42 – 43', 'XL' => '44 – 45', '2XL' => '46 – 47' ),
             'alpakacrew'   => array( 'S' => '35 – 37,5', 'M' => '39 – 42,5', 'L' => '43 – 46', 'XL' => '46,5 – 49,5' ),
-            'shapeshorts'  => array( 'XS-S' => '64 – 76 cm', 'M-L' => '77 – 90 cm', 'XL-2XL' => '91 – 112 cm', '3XL' => '113 – 127 cm', '4XL' => '128 – 140 cm' ),
+            'shapeshorts'  => array( 'S' => '64 – 76 cm', 'M' => '77 – 83 cm', 'L' => '84 – 90 cm', 'XL' => '91 – 101 cm', '2XL' => '102 – 112 cm', '3XL' => '113 – 127 cm', '4XL' => '128 – 140 cm' ),
             'utilitypants' => array( 'S' => '78 – 82 cm', 'M' => '82 – 86 cm', 'L' => '86 – 91 cm', 'XL' => '91 – 96 cm', '2XL' => '96 – 102 cm', '3XL' => '102 – 107 cm' ),
             'bratank'      => array( 'S' => '76 – 80 cm', 'M' => '81 – 85 cm', 'L' => '86 – 91 cm', 'XL' => '92 – 97 cm', '2XL' => '98 – 103 cm', '3XL' => '104 – 109 cm', '4XL' => '110 – 115 cm' ),
             'brassiere'    => array( 'XS' => '77 – 83 cm', 'S' => '82 – 88 cm', 'M' => '87 – 93 cm', 'L' => '92 – 98 cm', 'XL' => '97 – 103 cm', '2XL' => '102 – 108 cm', '3XL' => '107 – 113 cm', '4XL' => '112 – 118 cm', '5XL' => '117 – 123 cm' ),
@@ -260,9 +260,11 @@ if ( ! function_exists( 'noriks_shapeshorts_sizes' ) ) {
     /** NORIKS ShapeShorts: velikost po obsegu pasu, kot HR (3XL 113-127 cm). */
     function noriks_shapeshorts_sizes() {
         return array(
-            array( 'XS-S', '64 – 76 cm' ),
-            array( 'M-L', '77 – 90 cm' ),
-            array( 'XL-2XL', '91 – 112 cm' ),
+            array( 'S', '64 – 76 cm' ),
+            array( 'M', '77 – 83 cm' ),
+            array( 'L', '84 – 90 cm' ),
+            array( 'XL', '91 – 101 cm' ),
+            array( '2XL', '102 – 112 cm' ),
             array( '3XL', '113 – 127 cm' ),
             array( '4XL', '128 – 140 cm' ),
         );

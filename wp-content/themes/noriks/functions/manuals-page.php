@@ -167,7 +167,7 @@ function noriks_manuals_list() {
         ),
         array(
             'file'  => 'noriks-shapeshorts.pdf',
-            'sku'   => 'NORIKS-SHORTS-2',
+            'sku'   => array( 'NORIKS-SHAPE', 'NORIKS-SHORTS-2' ),
             'title' => 'NORIKS ShapeShorts — pánské kompresní šortky s vysokým pasem',
             'sub'   => 'Cílená komprese v pase a na břiše, vysoký pas se zpevněním, bezešvá látka.',
         ),
