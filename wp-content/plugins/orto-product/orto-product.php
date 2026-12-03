@@ -2085,7 +2085,7 @@ function gck_render_bundle_selector() {
                     
   
 
-                <?php if ( ! empty( $gck_offer_imgs[ $loop_index ] ) ) : ?><img class="gck-offer-img" src="<?php echo esc_url( $gck_offer_imgs[ $loop_index ] ); ?>" alt="" loading="lazy" width="64" height="64"><?php endif; ?>
+                <?php if ( ! empty( $gck_offer_imgs[ $loop_index ] ) ) : ?><img class="gck-offer-img" data-no-lazy="1" src="<?php echo esc_url( $gck_offer_imgs[ $loop_index ] ); ?>" alt="" decoding="async" width="64" height="64"><?php endif; ?>
                 <span class="gck-offer-head"><span class="bundle-option-title"><?php echo esc_html( $data['title'] ); ?></span>
                 
                   <?php
