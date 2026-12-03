@@ -501,6 +501,8 @@ function gck_render_bundle_selector() {
     $gck_offer_imgs    = array();
     if ( $gck_premium_cards ) {
         $gck_thumb = get_the_post_thumbnail_url( $product_id, 'woocommerce_thumbnail' );
+        // Dejan 3.12.: ShapeShorts - samo hlacke na beli podlagi, brez modela in napisov.
+        if ( has_term( 'orto-shapeshorts', 'product_cat', $product_id ) ) { $gck_thumb = get_template_directory_uri() . '/img/shapeshorts/noriks-shapeshorts-kartica.webp'; }
         // Dejan 3.12.: ShiftClog - klompa na beli podlagi, menja se z barvo (gck_shiftclog_offer_img_js).
         if ( has_term( 'orto-shiftclog', 'product_cat', $product_id ) ) { $gck_thumb = get_template_directory_uri() . '/img/shiftclog/noriks-shiftclog-kartica-crna.webp'; }
         if ( $gck_thumb ) { $gck_offer_imgs = array( $gck_thumb, $gck_thumb, $gck_thumb ); }
