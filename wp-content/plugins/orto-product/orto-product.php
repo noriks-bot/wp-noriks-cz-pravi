@@ -501,6 +501,8 @@ function gck_render_bundle_selector() {
     $gck_offer_imgs    = array();
     if ( $gck_premium_cards ) {
         $gck_thumb = get_the_post_thumbnail_url( $product_id, 'woocommerce_thumbnail' );
+        // Dejan 3.12.: ShiftClog - klompa na beli podlagi, menja se z barvo (gck_shiftclog_offer_img_js).
+        if ( has_term( 'orto-shiftclog', 'product_cat', $product_id ) ) { $gck_thumb = get_template_directory_uri() . '/img/shiftclog/noriks-shiftclog-kartica-crna.webp'; }
         if ( $gck_thumb ) { $gck_offer_imgs = array( $gck_thumb, $gck_thumb, $gck_thumb ); }
         $gck_offer_badges = array( 2 => 'NEJLEPŠÍ NABÍDKA' );
     }
@@ -1534,10 +1536,9 @@ function gck_render_bundle_selector() {
 
     <?php if ( has_term( array( 'orto-shiftclog' ), 'product_cat', $product_id ) ) : ?>
     <style>
-      /* NORIKS ShiftClog: barva crna/bez/krem (barve originala) kot krogci + velikost (XS-2XL po stevilki cevlja), kot HR. */
+      /* NORIKS ShiftClog: barva crna/bez (3.12.: bez = svetla klompa, krem ukinjen) (barve originala) kot krogci + velikost (XS-2XL po stevilki cevlja), kot HR. */
       .swatch-circle.color-cerna, #bundle-selector .swatch-circle.color-cerna { background: #1c1c1e !important; }
-      .swatch-circle.color-bezova, #bundle-selector .swatch-circle.color-bezova { background: #c9b08c !important; }
-      .swatch-circle.color-kremova, #bundle-selector .swatch-circle.color-kremova { background: #efe7d3 !important; border: 1px solid #d8d0bd !important; }
+      .swatch-circle.color-bezova, #bundle-selector .swatch-circle.color-bezova { background: #efe7d3 !important; border: 1px solid #d8d0bd !important; }
     </style>
     <?php endif; ?>
 
@@ -2906,5 +2907,37 @@ function gck_shgifts_free_gifts_notice() {
             <?php endforeach; ?>
         </div>
     </div>
+    <?php
+}
+
+/* ShiftClog (Dejan 3.12.): slicica v kartici ponude = klompa na beli podlagi v izbrani barvi (crna / bez).
+   Pri 2x/3x sledi barvi prvega para v kartici. Vrstni red barv je v izdelku: 1. crna, 2. bez. */
+add_action( 'wp_footer', 'gck_shiftclog_offer_img_js', 30 );
+function gck_shiftclog_offer_img_js() {
+    if ( ! function_exists( 'is_product' ) || ! is_product() || ! has_term( 'orto-shiftclog', 'product_cat', get_the_ID() ) ) { return; }
+    $u = get_template_directory_uri() . '/img/shiftclog/noriks-shiftclog-kartica-';
+    ?>
+<script>
+(function(){
+  var CRNA = <?php echo wp_json_encode( $u . 'crna.webp' ); ?>, BEZ = <?php echo wp_json_encode( $u . 'bez.webp' ); ?>;
+  function upd(){
+    document.querySelectorAll('#bundle-selector .gck-offer-img').forEach(function(img){
+      var card = img.closest('.bundle-option') || img.closest('label');
+      var sw = card && card.querySelector('.color-swatches .swatch.active');
+      if(!sw) return;
+      var src = /^(be|bé|μπ)/i.test(sw.getAttribute('data-value') || '') ? BEZ : CRNA;
+      if(img.getAttribute('src') !== src){ img.setAttribute('src', src); }
+    });
+  }
+  function start(){
+    var box = document.getElementById('bundle-selector');
+    if(!box) return;
+    new Image().src = BEZ;
+    upd();
+    new MutationObserver(upd).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', start); } else { start(); }
+})();
+</script>
     <?php
 }
