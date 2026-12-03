@@ -501,11 +501,16 @@ function gck_render_bundle_selector() {
     $gck_offer_imgs    = array();
     if ( $gck_premium_cards ) {
         $gck_thumb = get_the_post_thumbnail_url( $product_id, 'woocommerce_thumbnail' );
-        // Dejan 3.12.: ShapeShorts - samo hlacke na beli podlagi, brez modela in napisov.
-        if ( has_term( 'orto-shapeshorts', 'product_cat', $product_id ) ) { $gck_thumb = get_template_directory_uri() . '/img/shapeshorts/noriks-shapeshorts-kartica.webp'; }
-        // Dejan 3.12.: ShiftClog - klompa na beli podlagi, menja se z barvo (gck_shiftclog_offer_img_js).
-        if ( has_term( 'orto-shiftclog', 'product_cat', $product_id ) ) { $gck_thumb = get_template_directory_uri() . '/img/shiftclog/noriks-shiftclog-kartica-crna.webp'; }
         if ( $gck_thumb ) { $gck_offer_imgs = array( $gck_thumb, $gck_thumb, $gck_thumb ); }
+        // Dejan 3.12.: samo izdelek na beli podlagi, v sliki toliko kosov, kot jih je v ponudbi (1 / 2 / 3).
+        $gck_kart = get_template_directory_uri() . '/img/';
+        if ( has_term( 'orto-shapeshorts', 'product_cat', $product_id ) ) {
+            $gck_kart .= 'shapeshorts/noriks-shapeshorts-kartica-v2-';
+            $gck_offer_imgs = array( $gck_kart . '1.webp', $gck_kart . '2.webp', $gck_kart . '3.webp' );
+        } elseif ( has_term( 'orto-shiftclog', 'product_cat', $product_id ) ) {
+            $gck_kart .= 'shiftclog/noriks-shiftclog-kartica-v2-'; // barvo menja gck_shiftclog_offer_img_js
+            $gck_offer_imgs = array( $gck_kart . 'c.webp', $gck_kart . 'cc.webp', $gck_kart . 'ccc.webp' );
+        }
         $gck_offer_badges = array( 2 => 'NEJLEPŠÍ NABÍDKA' );
     }
     $gck_no_attrs    = has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-winecooler', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-ortopedski-jastuk' ), 'product_cat', $product_id );
@@ -2912,29 +2917,29 @@ function gck_shgifts_free_gifts_notice() {
     <?php
 }
 
-/* ShiftClog (Dejan 3.12.): slicica v kartici ponude = klompa na beli podlagi v izbrani barvi (crna / bez).
-   Pri 2x/3x sledi barvi prvega para v kartici. Vrstni red barv je v izdelku: 1. crna, 2. bez. */
+/* ShiftClog (Dejan 3.12.): slicica v kartici ponude = toliko klomp, kolikor je parov (1 / 2 / 3), vsaka v izbrani barvi.
+   Datoteke kartica-v2-<barve>.webp: c = crna, b = bez (crne vedno prve), npr. cb, ccb. */
 add_action( 'wp_footer', 'gck_shiftclog_offer_img_js', 30 );
 function gck_shiftclog_offer_img_js() {
     if ( ! function_exists( 'is_product' ) || ! is_product() || ! has_term( 'orto-shiftclog', 'product_cat', get_the_ID() ) ) { return; }
-    $u = get_template_directory_uri() . '/img/shiftclog/noriks-shiftclog-kartica-';
     ?>
 <script>
 (function(){
-  var CRNA = <?php echo wp_json_encode( $u . 'crna.webp' ); ?>, BEZ = <?php echo wp_json_encode( $u . 'bez.webp' ); ?>;
+  var U = <?php echo wp_json_encode( get_template_directory_uri() . '/img/shiftclog/noriks-shiftclog-kartica-v2-' ); ?>;
   function upd(){
     document.querySelectorAll('#bundle-selector .gck-offer-img').forEach(function(img){
       var card = img.closest('.bundle-option') || img.closest('label');
-      var sw = card && card.querySelector('.color-swatches .swatch.active');
-      if(!sw) return;
-      var src = /^(be|bé|μπ)/i.test(sw.getAttribute('data-value') || '') ? BEZ : CRNA;
+      if(!card) return;
+      var sw = card.querySelectorAll('.color-swatches .swatch.active'), n = sw.length, b = 0;
+      if(n < 1 || n > 3) return;
+      sw.forEach(function(x){ if(/^(be|bé|μπ)/i.test(x.getAttribute('data-value') || '')) b++; });
+      var src = U + 'ccc'.slice(0, n - b) + 'bbb'.slice(0, b) + '.webp';
       if(img.getAttribute('src') !== src){ img.setAttribute('src', src); }
     });
   }
   function start(){
     var box = document.getElementById('bundle-selector');
     if(!box) return;
-    new Image().src = BEZ;
     upd();
     new MutationObserver(upd).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
