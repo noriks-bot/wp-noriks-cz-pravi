@@ -64,6 +64,13 @@ function noriks_product_type_map() : array {
         'shiftclog'                => array( 'orto-shiftclog' ),
         // NORIKS ShapeShorts — moske kompresijske hlacke visokega pasu (barva + velikost po obsegu pasu).
         'shapeshorts'              => array( 'orto-shapeshorts' ),
+        // 6 izdelkov s HR (3. 12. 2026), podatki v functions/port6.php
+        'tank' => array( 'orto-tank' ),
+        'utilitypants' => array( 'orto-utilitypants' ),
+        'puretitan' => array( 'orto-puretitan' ),
+        'gordura' => array( 'orto-gordura' ),
+        'leash' => array( 'orto-leash' ),
+        'kneesleeve' => array( 'orto-kneesleeve' ),
         // NORIKS Slim — oblikujuce gacice visokog struka (boja + velicina).
         'mamafit'                     => array( 'orto-mamafit' ),
         'slim'                     => array( 'orto-slim', 'slim' ),
@@ -260,3 +267,5 @@ if ( ! function_exists( 'noriks_shapeshorts_sizes' ) ) {
         );
     }
 }
+
+require_once __DIR__ . '/port6.php';

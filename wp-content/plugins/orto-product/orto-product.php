@@ -497,7 +497,7 @@ function gck_render_bundle_selector() {
         : array();
     // NORIKS ShiftClog + ShapeShorts (Dejan 30.11.): premium kartice ponud kot na HR - slicica izdelka,
     // opisni naslov (tekst_1), vrstica s prihrankom, znacka nad 3. kartico; izbirnika velikost + boja pod izdelkom.
-    $gck_premium_cards = has_term( array( 'orto-shiftclog', 'orto-shapeshorts' ), 'product_cat', $product_id );
+    $gck_premium_cards = has_term( array( 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve' ), 'product_cat', $product_id );
     $gck_offer_imgs    = array();
     if ( $gck_premium_cards ) {
         $gck_thumb = get_the_post_thumbnail_url( $product_id, 'woocommerce_thumbnail' );
@@ -507,14 +507,20 @@ function gck_render_bundle_selector() {
         if ( has_term( 'orto-shapeshorts', 'product_cat', $product_id ) ) {
             $gck_kart .= 'shapeshorts/noriks-shapeshorts-kartica-v2-';
             $gck_offer_imgs = array( $gck_kart . '1.webp', $gck_kart . '2.webp', $gck_kart . '3.webp' );
+        } elseif ( function_exists( 'noriks_port6_tip' ) && ( $gck_p6 = noriks_port6_tip( $product_id ) ) ) {
+            // 6 izdelkov s HR (3. 12.): barvo menja gck_port6_js
+            $gck_p6_im = array( 'gordura' => 'shapebody' );
+            $gck_kart .= $gck_p6 . '/noriks-' . ( isset( $gck_p6_im[ $gck_p6 ] ) ? $gck_p6_im[ $gck_p6 ] : $gck_p6 ) . '-kartica-v2-';
+            $gck_p6_c = in_array( $gck_p6, array( 'puretitan', 'leash' ), true ) ? 'x' : 'c';
+            $gck_offer_imgs = array( $gck_kart . $gck_p6_c . '.webp', $gck_kart . $gck_p6_c . $gck_p6_c . '.webp', $gck_kart . $gck_p6_c . $gck_p6_c . $gck_p6_c . '.webp' );
         } elseif ( has_term( 'orto-shiftclog', 'product_cat', $product_id ) ) {
             $gck_kart .= 'shiftclog/noriks-shiftclog-kartica-v2-'; // barvo menja gck_shiftclog_offer_img_js
             $gck_offer_imgs = array( $gck_kart . 'c.webp', $gck_kart . 'cc.webp', $gck_kart . 'ccc.webp' );
         }
         $gck_offer_badges = array( 2 => 'NEJLEPŠÍ NABÍDKA' );
     }
-    $gck_no_attrs    = has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-winecooler', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-ortopedski-jastuk' ), 'product_cat', $product_id );
-    $gck_single_size = has_term( array( 'orto-ortopas', 'orto-kidsnest' ), 'product_cat', $product_id );
+    $gck_no_attrs    = has_term( array( 'orto-leash', 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-winecooler', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-ortopedski-jastuk' ), 'product_cat', $product_id );
+    $gck_single_size = has_term( array( 'orto-puretitan', 'orto-ortopas', 'orto-kidsnest' ), 'product_cat', $product_id );
     // Samo boja (brez velicine): NORIKS Snug — sicer bi pogoj "manj kot dve lastnosti" izbirnik zavrnil.
     $gck_single_color = has_term( array( 'orto-snug', 'orto-mamabelt' ), 'product_cat', $product_id );
 
@@ -919,7 +925,7 @@ function gck_render_bundle_selector() {
 
     <?php
     // Your extra conditional style block (kept)
-    if (  !has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-starter', 'orto-majice', 'orto-bokserice', 'orto-kompresijske-carape', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-majica-darila', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id )  )   :
+    if (  !has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-starter', 'orto-majice', 'orto-bokserice', 'orto-kompresijske-carape', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-majica-darila', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id )  )   :
     ?>
         <style>
           .bundle-option { border: 2px solid #ededed; background: #f4f4f4b0  !important; border-radius: 4px; }
@@ -1015,7 +1021,7 @@ function gck_render_bundle_selector() {
     
 
     <div class="gck-benefits-box">
-        <?php if ( ! has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id ) ) : // hide benefits list for back belt + bunion + fisiorest + leak boxers + kompresijske majice + orthopedic pillow + kidsnest ?>
+        <?php if ( ! has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id ) ) : // hide benefits list for back belt + bunion + fisiorest + leak boxers + kompresijske majice + orthopedic pillow + kidsnest ?>
         <ul class="gck-benefits-list">
             <?php if ( !has_term( array( 'orto-bokserice', 'orto-bokserice2', 'starter-paketi' ), 'product_cat', $product_id ) ) : ?>
                 <li><span class="gck-check">✔</span> <strong>Perfektní padnutí</strong></li>
@@ -1366,7 +1372,7 @@ function gck_render_bundle_selector() {
         </style>
     <?php endif; ?>
 
-    <?php if ( has_term( array( 'orto-red', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts' ), 'product_cat', $product_id ) ) : ?>
+    <?php if ( has_term( array( 'orto-red', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve' ), 'product_cat', $product_id ) ) : ?>
     <style>
       /* NORIKS RedRelief: razmak izmedu kartica mora biti jednak izmedu svih ponuda.
          Inline margin-top: 25px na drugoj kartici radio je veci razmak 1-2 nego 2-3. */
@@ -1375,7 +1381,7 @@ function gck_render_bundle_selector() {
     </style>
     <?php endif; ?>
 
-    <?php if ( has_term( array( 'orto-snug', 'orto-kompwom', 'orto-slim', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts' ), 'product_cat', $product_id ) ) :
+    <?php if ( has_term( array( 'orto-snug', 'orto-kompwom', 'orto-slim', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve' ), 'product_cat', $product_id ) ) :
     ?>
     <style>
       /* rijec "Ukupno:" ne treba — cijena govori sama za sebe */
@@ -1546,6 +1552,35 @@ function gck_render_bundle_selector() {
       /* NORIKS ShiftClog: barva crna/bez (3.12.: bez = svetla klompa, krem ukinjen) (barve originala) kot krogci + velikost (XS-2XL po stevilki cevlja), kot HR. */
       .swatch-circle.color-cerna, #bundle-selector .swatch-circle.color-cerna { background: #1c1c1e !important; }
       .swatch-circle.color-bezova, #bundle-selector .swatch-circle.color-bezova { background: #efe7d3 !important; border: 1px solid #d8d0bd !important; }
+    </style>
+    <?php endif; ?>
+
+    <?php if ( has_term( array( 'orto-tank' ), 'product_cat', $product_id ) ) : ?>
+    <style>
+      .swatch-circle.color-cerna, #bundle-selector .swatch-circle.color-cerna { background: #1c1c1c !important; }
+      .swatch-circle.color-bezova, #bundle-selector .swatch-circle.color-bezova { background: #e8d3b9 !important; }
+      .swatch-circle.color-bila, #bundle-selector .swatch-circle.color-bila { background: #ffffff !important; border: 1px solid #cfcfcf !important; }
+    </style>
+    <?php endif; ?>
+
+    <?php if ( has_term( array( 'orto-utilitypants' ), 'product_cat', $product_id ) ) : ?>
+    <style>
+      .swatch-circle.color-cerna, #bundle-selector .swatch-circle.color-cerna { background: #1c1c1e !important; }
+      .swatch-circle.color-seda, #bundle-selector .swatch-circle.color-seda { background: #5f6366 !important; }
+    </style>
+    <?php endif; ?>
+
+    <?php if ( has_term( array( 'orto-gordura' ), 'product_cat', $product_id ) ) : ?>
+    <style>
+      .swatch-circle.color-cerna, #bundle-selector .swatch-circle.color-cerna { background: #1c1c1e !important; }
+      .swatch-circle.color-bezova, #bundle-selector .swatch-circle.color-bezova { background: #e6c4ad !important; }
+    </style>
+    <?php endif; ?>
+
+    <?php if ( has_term( array( 'orto-kneesleeve' ), 'product_cat', $product_id ) ) : ?>
+    <style>
+      .swatch-circle.color-cerna, #bundle-selector .swatch-circle.color-cerna { background: #1c1c1e !important; }
+      .swatch-circle.color-bila, #bundle-selector .swatch-circle.color-bila { background: #f4f4f4 !important; border: 1px solid #cfcfcf !important; }
     </style>
     <?php endif; ?>
 
@@ -2687,6 +2722,17 @@ function gck_add_cart_item_data( $cart_item_data, $product_id, $variation_id ) {
     }
 
     $total      = (float) $offer['total'];
+    // PureTitan: cena po premeru (functions/port6.php) - racuna streznik, ne brskalnik.
+    if ( has_term( 'orto-puretitan', 'product_cat', $product_id ) && function_exists( 'noriks_puretitan_cene' ) ) {
+        $gck_pt = noriks_puretitan_cene(); $gck_pt_sum = 0; $gck_pt_n = 0;
+        foreach ( array_slice( $pairs_data, 0, $pairs_selected ) as $gck_attrs ) {
+            foreach ( (array) $gck_attrs as $gck_v ) {
+                $gck_v = trim( sanitize_text_field( wp_unslash( (string) $gck_v ) ) );
+                if ( isset( $gck_pt[ $gck_v ][1][ $pairs_selected - 1 ] ) ) { $gck_pt_sum += $gck_pt[ $gck_v ][1][ $pairs_selected - 1 ]; $gck_pt_n++; break; }
+            }
+        }
+        if ( $gck_pt_n === $pairs_selected ) { $total = round( $gck_pt_sum, 2 ); }
+    }
     $unit_price = $total;
 
     $cart_item_data['_orto_offer_id']          = $offer_id;
@@ -2941,6 +2987,76 @@ function gck_shiftclog_offer_img_js() {
     var box = document.getElementById('bundle-selector');
     if(!box) return;
     upd();
+    new MutationObserver(upd).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', start); } else { start(); }
+})();
+</script>
+    <?php
+}
+
+/* 6 izdelkov s HR (3. 12. 2026): slicica v kartici = toliko kosov, kot jih je v ponudbi, v izbranih barvah (datoteke kartica-v2-<barve>.webp);
+   PureTitan: cena kartice sledi premeru; KneeSleeve: bela samo S-XL (2XL in 3XL bele ni v dobavi). */
+add_action( 'wp_footer', 'gck_port6_js', 30 );
+function gck_port6_js() {
+    if ( ! function_exists( 'is_product' ) || ! is_product() || ! function_exists( 'noriks_port6_tip' ) ) { return; }
+    $t = noriks_port6_tip( get_the_ID() );
+    if ( ! $t ) { return; }
+    $barve = array(
+        'tank' => array( 'Černá' => 'c', 'Béžová' => 'b', 'Bílá' => 'w' ),
+        'utilitypants' => array( 'Černá' => 'c', 'Šedá' => 's' ),
+        'gordura' => array( 'Černá' => 'c', 'Béžová' => 'b' ),
+        'kneesleeve' => array( 'Černá' => 'c', 'Bílá' => 'w' ),
+    );
+    $im = 'gordura' === $t ? 'shapebody' : $t;
+    ?>
+<script>
+(function(){
+  var U = <?php echo wp_json_encode( get_template_directory_uri() . '/img/' . $t . '/noriks-' . $im . '-kartica-v2-' ); ?>,
+      B = <?php echo wp_json_encode( isset( $barve[ $t ] ) ? $barve[ $t ] : new stdClass() ); ?>,
+      P = <?php echo wp_json_encode( 'puretitan' === $t ? noriks_puretitan_cene() : null ); ?>,
+      OMEJI = <?php echo wp_json_encode( 'kneesleeve' === $t ? 'Bílá' : '' ); ?>,
+      RED = 'cbws';
+  function st(v, d, dt, ts){ var s = v.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ts); return s.join(dt); }
+  function barve(card){
+    var img = card.querySelector('.gck-offer-img'), sw = card.querySelectorAll('.color-swatches .swatch.active'), o = [];
+    sw.forEach(function(x){ var c = B[x.getAttribute('data-value')]; if(c) o.push(c); });
+    if(!img || !o.length || o.length > 3) return;
+    o.sort(function(a,b){ return RED.indexOf(a) - RED.indexOf(b); });
+    var src = U + o.join('') + '.webp';
+    if(img.getAttribute('src') !== src){ img.setAttribute('src', src); }
+  }
+  function omeji(card){
+    card.querySelectorAll('.bundle-pair').forEach(function(p){
+      var a = p.querySelector('.color-swatches .swatch.active'), s = p.querySelector('select.gck-size-select');
+      if(!a || !s) return;
+      var w = a.getAttribute('data-value') === OMEJI;
+      Array.from(s.options).forEach(function(o){ if(o.value === '2XL' || o.value === '3XL'){ o.disabled = w; o.hidden = w; } });
+      if(w && (s.value === '2XL' || s.value === '3XL')){ s.value = 'XL'; }
+    });
+  }
+  function cene(card){
+    var r = card.querySelector('input[name="bundle_option"]'), q = r ? parseInt(r.dataset.qty, 10) : 0,
+        v = Array.from(card.querySelectorAll('select.gck-size-select')).map(function(s){ return s.value; }).filter(function(x){ return P[x]; });
+    if(!q || v.length !== q) return;
+    var sale = 0, reg = 0; v.forEach(function(x){ reg += +P[x][0]; sale += +P[x][1][q-1]; });
+    r.dataset.total = sale.toFixed(2);
+    function put(s, t){ var e = card.querySelector(s); if(e && e.textContent !== t){ e.textContent = t; } }
+    put('.line-total', st(sale, 0, '.', ',') + ' Kč');
+    put('.gck-regular-price', st(reg, 0, '.', ',') + ' Kč');
+    put('.gck-discount-badge', '−' + Math.round((1 - sale / reg) * 100) + '%');
+    put('.gck-offer-save', 'Ušetříte ' + st(reg - sale, 0, ',', ' ') + ' Kč');
+  }
+  function upd(){
+    document.querySelectorAll('#bundle-selector .bundle-option').forEach(function(card){
+      barve(card); if(OMEJI) omeji(card); if(P) cene(card);
+    });
+  }
+  function start(){
+    var box = document.getElementById('bundle-selector');
+    if(!box) return;
+    upd();
+    box.addEventListener('change', function(){ setTimeout(upd, 60); });
     new MutationObserver(upd).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', start); } else { start(); }
