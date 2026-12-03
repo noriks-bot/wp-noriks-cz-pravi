@@ -103,7 +103,19 @@ defined( 'ABSPATH' ) || exit;
 
 		<tr class="order-total">
 			<th><?php esc_html_e( 'Total', 'woocommerce' ); ?></th>
-			<td data-title="<?php esc_attr_e( 'Total', 'woocommerce' ); ?>"><?php wc_cart_totals_subtotal_html(); ?></td>
+			<td data-title="<?php esc_attr_e( 'Total', 'woocommerce' ); ?>"><?php
+				// Vmesna vsota - popust + doplacila, namenoma BREZ dostave: vrstica z dostavo je v kosarici skrita (css/cart.css),
+				// dostava se pristeje sele na blagajni. Brez kode in doplacil je izpis enak kot prej (3. 12. 2026).
+				$noriks_cart     = WC()->cart;
+				$noriks_z_ddv    = $noriks_cart->display_prices_including_tax();
+				$noriks_popust   = (float) $noriks_cart->get_discount_total() + ( $noriks_z_ddv ? (float) $noriks_cart->get_discount_tax() : 0 );
+				$noriks_doplacil = (float) $noriks_cart->get_fee_total() + ( $noriks_z_ddv ? (float) $noriks_cart->get_fee_tax() : 0 );
+				if ( abs( $noriks_popust ) < 0.001 && abs( $noriks_doplacil ) < 0.001 ) {
+					wc_cart_totals_subtotal_html();
+				} else {
+					echo wp_kses_post( wc_price( max( 0, (float) $noriks_cart->get_displayed_subtotal() - $noriks_popust + $noriks_doplacil ) ) );
+				}
+			?></td>
 		</tr>
 
 		<?php do_action( 'woocommerce_cart_totals_after_order_total' ); ?>
