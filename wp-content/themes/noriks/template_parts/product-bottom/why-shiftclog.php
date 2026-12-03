@@ -23,7 +23,7 @@ $nsc = get_template_directory_uri() . '/img/shiftclog/';
 
 <section class="fis-experts"><div class="fis-wrap fis-exp-grid"><div class="fis-exp-quote"><h2 class="fis-h2">Vyrobené na celý den na nohou</h2>
 <p>Na rozdíl od tuhých bot s tvrdou podrážkou NORIKS ShiftClog <strong>kopírují přirozený pohyb chodidla</strong>. Tlustá měkká podrážka tlumí krok, široká špička dává prstům místo a podrážka vás drží v bezpečí.</p>
-<p>✔ Měkká podrážka a tlumení paty<br>✔ Stačí vklouznout – bez tkaniček<br>✔ Černá a béžová, velikosti 36–47</p>
+<p>✔ Měkká podrážka a tlumení paty<br>✔ Stačí vklouznout – bez tkaniček<br>✔ Černá a béžová, velikosti 36–46</p>
 <p class="fis-exp-author"><strong>Podívejte se zblízka</strong><br>Podrážka, pružnost a barvy.</p></div>
 <div class="fis-exp-cards">
 <div class="fis-exp-card nk-media"><video src="<?php echo esc_url( $nsc . 'noriks-shiftclog-product.mp4' ); ?>" muted autoplay loop playsinline preload="metadata"></video><div class="fis-exp-cap"><div class="fis-exp-name">Měkká podrážka</div><div class="fis-exp-role">Tlumení paty</div></div></div>
