@@ -138,7 +138,7 @@ function noriks_bf_bozic() {
 
 /** SKU-ji novih izdelkov (enaki na vseh trgih). */
 function noriks_bf_skus() {
-    return array( 'NORIKS-KOMPSFIT', 'NORIKS-KNEEFIX', 'NORIKS-KIDSNEST', 'NORIKS-ORTOPAS', 'NORIKS-KOMZIPS', 'NORIKS-FISIOREST', 'NORIKS-CLOATH', 'NORIKS-BUNION', 'NORIKS-CONTROLPRO', 'NORIKS-PAL', 'NORIKS-SLIM', 'NORIKS-RED', 'NORIKS-ERGOSIT', 'NORIKS-SNUG', 'NORIKS-CLOUD', 'NORIKS-KNEEHEAT', 'NORIKS-SLABPROOF', 'NORIKS-SLABPROOF-2', 'NORIKS-HYD', 'NORIKS-BOWL', 'NORIKS-SLIM-2', 'NORIKS-WINECOOLER', 'NORIKS-KOMPWOM', 'NORIKS-PREGNANCY', 'NORIKS-NORIKSHERS' );
+    return array( 'NORIKS-KOMPSFIT', 'NORIKS-KNEEFIX', 'NORIKS-KIDSNEST', 'NORIKS-ORTOPAS', 'NORIKS-KOMZIPS', 'NORIKS-FISIOREST', 'NORIKS-CLOATH', 'NORIKS-BUNION', 'NORIKS-CONTROLPRO', 'NORIKS-PAL', 'NORIKS-SLIM', 'NORIKS-RED', 'NORIKS-ERGOSIT', 'NORIKS-SNUG', 'NORIKS-CLOUD', 'NORIKS-KNEEHEAT', 'NORIKS-SLABPROOF', 'NORIKS-HYD', 'NORIKS-BOWL', 'NORIKS-SLIM-2', 'NORIKS-WINECOOLER', 'NORIKS-KOMPWOM', 'NORIKS-PREGNANCY', 'NORIKS-NORIKSHERS' );
 }
 
 /** Prag brezplacne dostave iz dostavnih con (0 = ni brezplacne dostave). */
@@ -747,7 +747,7 @@ function noriks_bf_je_tipa( $id, $tipi ) {
  * Izloceni so izdelki za upsell (SKU z UPSELL/MYSTERY), starter paketi in vse ORTO strani ponudb
  * (tudi Black Friday kopija ORTO majice, ki je samostojen izdelek zunaj teh strani);
  * po prodaji padajoce. $tipi = kateri tipi (privzeto vsi), $s_slabproof = dodaj se
- * SlabProof in Tradesman nogavice (tudi ce so skrite).
+ * SlabProof nogavice (tudi ce so skrite).
  */
 function noriks_bf_oblacila( $tipi = null, $s_slabproof = false ) {
     if ( ! $tipi ) { $tipi = array( 'majice', 'bokserice', 'starter', 'majice-bokserice-paketi', 'majica-darila' ); }
@@ -773,8 +773,8 @@ function noriks_bf_oblacila( $tipi = null, $s_slabproof = false ) {
     }
     $ven = noriks_bf_uredi( $ven );
     if ( $s_slabproof && function_exists( 'wc_get_product_id_by_sku' ) ) {
-        // na koncu se delovne nogavice: SlabProof in Tradesman (z njima je zadnja vrsta polna)
-        foreach ( array( 'NORIKS-SLABPROOF', 'NORIKS-SLABPROOF-2' ) as $ssku ) {
+        // na koncu se delovne nogavice SlabProof (Tradesman odstranjen z vseh teh strani, Dejan 4. 12. 2026)
+        foreach ( array( 'NORIKS-SLABPROOF' ) as $ssku ) {
             $sid = wc_get_product_id_by_sku( $ssku );
             if ( $sid && ! isset( $dodani[ $sid ] ) ) {
                 $k = noriks_bf_kartica( wc_get_product( $sid ) );
@@ -870,7 +870,7 @@ function noriks_bf_top( $n = 9 ) {
     }
     $top = noriks_bf_uredi( $vsi, $n );
     // Za najboljsimi $n se trije stalni: najbolje prodajani 6-paket majic, najbolje prodajani
-    // paket bokseric in Tradesman nogavice (brez podvajanja, ce je kateri ze med najboljsimi).
+    // paket bokseric in SlabProof nogavice (brez podvajanja, ce je kateri ze med najboljsimi).
     $v_top = array();
     foreach ( $top as $k ) { $v_top[ $k['p']->get_id() ] = true; }
     $dodatni = array(); $majice = null; $bokserice = null;
@@ -883,7 +883,7 @@ function noriks_bf_top( $n = 9 ) {
     if ( $majice ) { $dodatni[] = $majice; }
     if ( $bokserice ) { $dodatni[] = $bokserice; }
     if ( function_exists( 'wc_get_product_id_by_sku' ) ) {
-        $tid = wc_get_product_id_by_sku( 'NORIKS-SLABPROOF-2' );   // NORIKS Tradesman
+        $tid = wc_get_product_id_by_sku( 'NORIKS-SLABPROOF' );
         $tk  = $tid ? noriks_bf_kartica( wc_get_product( $tid ) ) : null;
         if ( $tk ) { $tk['vrsta'] = 0; $dodatni[] = $tk; }
     }
