@@ -263,6 +263,7 @@ function noriks_ty2_card( $key, $p, $qty, $cat, $label, $price, $color = 'mix', 
         'piece_colors' => $piece_colors,  // barva vsakega kosa — doloci jo ponuda, ne kupec
         'contents'     => noriks_ty2_contents( $piece_colors, $p->get_sku(), $p->get_name() ),
         'sizes'      => $sizes,
+        'oos'        => function_exists( 'noriks_rv_razprodane_izdelka' ) ? noriks_rv_razprodane_izdelka( $p ) : array(),   // velikosti brez zaloge: vidne, a jih ni mogoce izbrati
         'choice'     => $choice,                                   // npr. Stranica: Lijevo / Desno (izbere kupec)
         'pick'       => ( $sizes && ! $oblacilne ),               // velikost brez privzete vrednosti
         'variable'   => $p->is_type( 'variable' ),
@@ -536,7 +537,7 @@ function noriks_ty2_match_variation( $product, $color, $size ) {
     $want = array_filter( array( mb_strtolower( $color ), mb_strtolower( $size ) ) );
     foreach ( $product->get_children() as $vid ) {
         $v = wc_get_product( $vid );
-        if ( ! $v || ! $v->is_purchasable() ) { continue; }
+        if ( ! $v || ! $v->is_purchasable() || ! $v->is_in_stock() ) { continue; }   // 7. 12. 2026: razprodana razlicica (npr. majica L) se ne doda
         $vals = array();
         foreach ( $v->get_attributes() as $tax => $val ) {
             $term = taxonomy_exists( $tax ) ? get_term_by( 'slug', $val, $tax ) : false;

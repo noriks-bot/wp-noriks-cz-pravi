@@ -701,6 +701,8 @@ function noriks_bf_kartica( $p, $fiksna = 0, $barva = '' ) {
         foreach ( $a['v'] as $v ) { $c = noriks_bf_barva( $v[0] ); $b[] = $c; if ( $c !== '' ) { $zadetki++; } }
         $k['attrs'][ $ai ]['b'] = ( $zadetki > 0 && $zadetki * 2 >= count( $a['v'] ) ) ? $b : array();
     }
+    // 7. 12. 2026: razprodane velikosti (functions/razprodano.php) — moznost ostane vidna, izbira javi, da je ni na zalogi
+    if ( function_exists( 'noriks_rv_za_kartico' ) ) { $k['attrs'] = noriks_rv_za_kartico( $p, $k['nacin'], $k['attrs'] ); }
     $k['prodaja'] = (int) $p->get_total_sales();
     return $k;
 }
@@ -990,6 +992,11 @@ function noriks_bf_add() {
         $ponudba = isset( $_POST['bundle_option'] ) ? sanitize_text_field( wp_unslash( $_POST['bundle_option'] ) ) : '';
         $ponudbe = function_exists( 'gck_get_bundle_offers' ) ? gck_get_bundle_offers( $id ) : array();
         if ( $ponudba === '' || ! isset( $ponudbe[ $ponudba ] ) ) { wp_send_json_error( array( 'message' => $l['napaka'] ) ); }
+        // razprodana velikost navadne majice (functions/razprodano.php)
+        if ( function_exists( 'noriks_rv_preveri_post' ) ) {
+            $rv = noriks_rv_preveri_post( $id );
+            if ( $rv !== '' ) { noriks_bf_trenutna_stran( '' ); wp_send_json_error( array( 'message' => noriks_rv_sporocilo( $rv ) ) ); }
+        }
         // vticnik orto-product prebere bundle_option in pairs[...] neposredno iz $_POST
         $kljuc = WC()->cart->add_to_cart( $id, 1 );
     } elseif ( $nacin === 'var' && $p->is_type( 'variable' ) ) {

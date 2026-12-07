@@ -684,6 +684,7 @@ add_action('wp_footer', function() {
 
         const variations = window.product_variations_json || [];
         const selects = document.querySelectorAll('.variations select');
+        const rvSporocilo = <?php echo wp_json_encode( function_exists( 'noriks_rv_sporocilo' ) ? noriks_rv_sporocilo( '{V}' ) : '' ); ?>;
 
         selects.forEach(select => {
             if (!select.name.startsWith('attribute_')) return;
@@ -710,13 +711,28 @@ add_action('wp_footer', function() {
                 });
 
                 if (!available) {
-                    button.disabled = true;
+                    // 7. 12. 2026: razprodana velikost ostane vidna (zasivljena); klik izpise sporocilo pod gumbi
                     button.classList.add('disabled');
+                    button.setAttribute('aria-disabled', 'true');
+                    button.addEventListener('click', function() {
+                        if (!rvSporocilo) { return; }
+                        let obv = wrapper.parentNode.querySelector('.noriks-rv-obv');
+                        if (!obv) {
+                            obv = document.createElement('div');
+                            obv.className = 'noriks-rv-obv';
+                            obv.setAttribute('role', 'alert');
+                            wrapper.parentNode.insertBefore(obv, wrapper.nextSibling);
+                        }
+                        obv.textContent = rvSporocilo.replace('{V}', option.innerText.trim());
+                        obv.classList.remove('je-utrip'); void obv.offsetWidth; obv.classList.add('je-utrip');
+                    });
                 } else {
                     if (!firstAvailableButton) {
                         firstAvailableButton = button;
                     }
                     button.addEventListener('click', function() {
+                        const staroObv = wrapper.parentNode.querySelector('.noriks-rv-obv');
+                        if (staroObv) { staroObv.remove(); }
                         select.value = option.value;
                         jQuery(select).trigger('change');
 
@@ -1045,3 +1061,4 @@ add_filter('tiny_mce_plugins', function ($plugins) {
 
 require_once get_template_directory() . '/functions/manuals-page.php';
 include(get_template_directory() . '/functions/black-friday.php'); // Black Friday pristajalna stran /black-friday/
+include(get_template_directory() . '/functions/razprodano.php'); // razprodane velikosti navadnih majic (L): oznaka, sporocilo, blokada

@@ -40,6 +40,7 @@ if ( $s1_cards ) {
     }
     $s1_color = (string) ( $s1_first['piece_colors'][0] ?? '' );
     $s1_sizes = (array) $s1_first['sizes'];
+    $s1_oos   = isset( $s1_first['oos'] ) ? (array) $s1_first['oos'] : array();   // razprodane velikosti (functions/razprodano.php)
     // izdelki z izbiro barve (npr. Slim): kupec izbere barvo in velikost
     $s1_colors = ! empty( $s1_first['pick_color'] ) ? (array) $s1_first['colors'] : array();
     $upsell_title_text = ! empty( $s1_first['bf_test'] ) ? 'Přidejte FIT kompresní tričko – speciální cena' : 'Přidejte ještě jeden kus – speciální cena';
@@ -762,11 +763,13 @@ body.woocommerce-order-received .woocommerce {
                                 <select class="variation-select" id="ty-variation-select" data-dd="size">
                                     <?php if ( $s1_cards ) : ?>
                                         <?php $s1_pick = function_exists( 'noriks_ty2_pick_size' ) ? noriks_ty2_pick_size( $s1_sizes, $customer_size ) : ''; ?>
-                                        <?php if ( ! empty( $s1_first['pick'] ) ) : /* starost / teza (KidsNest): kupec mora izbrati sam */ ?>
+                                        <?php $s1_oos = isset( $s1_oos ) ? (array) $s1_oos : array(); $s1_pick_oos = ( $s1_pick !== '' && in_array( (string) $s1_pick, $s1_oos, true ) ); if ( $s1_pick_oos ) { $s1_pick = ''; } ?>
+                                        <?php if ( ! empty( $s1_first['pick'] ) || $s1_pick_oos ) : /* starost / teza (KidsNest) ali kupceva velikost ni na zalogi: kupec mora izbrati sam */ ?>
                                         <option value="" selected>Vyberte</option>
                                         <?php endif; ?>
                                         <?php foreach ( $s1_sizes as $s1_sz ) : ?>
-                                        <option value="<?php echo esc_attr( $s1_sz ); ?>" <?php selected( $s1_sz, $s1_pick ); ?>><?php echo esc_html( $s1_colors ? $s1_sz : trim( $s1_color . ', ' . $s1_sz, ', ' ) ); ?></option>
+                                        <?php $s1_rv = in_array( (string) $s1_sz, $s1_oos, true ); $s1_np = $s1_colors ? $s1_sz : trim( $s1_color . ', ' . $s1_sz, ', ' ); ?>
+                                        <option value="<?php echo esc_attr( $s1_sz ); ?>" <?php selected( $s1_sz, $s1_pick ); ?><?php echo $s1_rv ? ' disabled data-rv="1"' : ''; ?>><?php echo esc_html( $s1_rv && function_exists( 'noriks_rv_napis' ) ? noriks_rv_napis( $s1_np ) : $s1_np ); ?></option>
                                         <?php endforeach; ?>
                                     <?php elseif ( $upsell_variations ) : ?>
                                         <?php foreach ( $upsell_variations as $v ) : ?>
@@ -876,11 +879,13 @@ body.woocommerce-order-received .woocommerce {
                         <span class="tyu2-field__lab">Velikost:</span>
                         <select class="tyu2-select tyu2-size" data-dd="size">
                             <?php $c_pick = function_exists( 'noriks_ty2_pick_size' ) ? noriks_ty2_pick_size( $c['sizes'], $customer_size ) : $customer_size; ?>
-                            <?php if ( ! empty( $c['pick'] ) ) : /* starost / teza: kupec mora izbrati sam */ ?>
+                            <?php $c_oos = isset( $c['oos'] ) ? (array) $c['oos'] : array(); $c_pick_oos = ( $c_pick !== '' && in_array( (string) $c_pick, $c_oos, true ) ); if ( $c_pick_oos ) { $c_pick = ''; } ?>
+                            <?php if ( ! empty( $c['pick'] ) || $c_pick_oos ) : /* starost / teza ali kupceva velikost ni na zalogi: kupec mora izbrati sam */ ?>
                             <option value="">Vyberte</option>
                             <?php endif; ?>
                             <?php foreach ( $c['sizes'] as $sz ) : ?>
-                            <option value="<?php echo esc_attr( $sz ); ?>" <?php selected( $sz, $c_pick ); ?>><?php echo esc_html( $sz ); ?></option>
+                            <?php $c_rv = in_array( (string) $sz, $c_oos, true ); ?>
+                            <option value="<?php echo esc_attr( $sz ); ?>" <?php selected( $sz, $c_pick ); ?><?php echo $c_rv ? ' disabled data-rv="1"' : ''; ?>><?php echo esc_html( $c_rv && function_exists( 'noriks_rv_napis' ) ? noriks_rv_napis( $sz ) : $sz ); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -1248,7 +1253,14 @@ body.woocommerce-order-received .woocommerce {
                 var tx = document.createElement('span');
                 tx.textContent = opt.textContent;
                 it.appendChild(tx);
-                it.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setCurrent(opt); close(); });
+                if (opt.disabled) {
+                    // razprodana velikost (functions/razprodano.php): vidna, a je ni mogoce izbrati
+                    it.setAttribute('aria-disabled', 'true');
+                    it.style.color = '#9aa0a6'; it.style.cursor = 'not-allowed';
+                    it.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); });
+                } else {
+                    it.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setCurrent(opt); close(); });
+                }
                 list.appendChild(it);
             });
 

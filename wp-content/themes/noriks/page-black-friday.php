@@ -78,7 +78,7 @@ if ( $najvec > 0 ) { $trak[] = str_replace( '{P}', $P, $l['trak_p'] ); }
 if ( $D !== '' )   { $trak[] = str_replace( '{D}', $D, $l['trak_d'] ); }
 $trak[] = $l['trak_30'];
 
-$js = array( 'dodajam' => $l['dodajam'], 'dodano' => $l['dodano'], 'dodaj' => $l['dodaj'], 'izberi' => $l['izberi'], 'napaka' => $l['napaka'], 'zapri' => $l['zapri'], 'nalagam' => $l['nalagam'], 'poglej' => $l['poglej'], 'placilo' => $l['placilo'] );
+$js = array( 'dodajam' => $l['dodajam'], 'dodano' => $l['dodano'], 'dodaj' => $l['dodaj'], 'izberi' => $l['izberi'], 'napaka' => $l['napaka'], 'zapri' => $l['zapri'], 'nalagam' => $l['nalagam'], 'poglej' => $l['poglej'], 'placilo' => $l['placilo'], 'rv' => function_exists( 'noriks_rv_sporocilo' ) ? noriks_rv_sporocilo( '{V}' ) : '' );
 $st = 0;
 ?>
 <!-- nbf 2026-12-03-bozic -->
@@ -131,7 +131,7 @@ $st = 0;
           }
           $hitro = in_array( $x['nacin'], array( 'orto', 'var', 'simple' ), true );
           $cfg   = array( 'id' => $p->get_id(), 'nacin' => $x['nacin'], 'attrs' => array(), 'pon' => array() );
-          foreach ( $x['attrs'] as $a ) { $cfg['attrs'][] = array( 'p' => $a['p'], 'v' => array_map( function ( $v ) { return $v[0]; }, $a['v'] ) ); }
+          foreach ( $x['attrs'] as $a ) { $cfg['attrs'][] = array( 'p' => $a['p'], 'v' => array_map( function ( $v ) { return $v[0]; }, $a['v'] ), 'oos' => isset( $a['oos'] ) ? array_values( (array) $a['oos'] ) : array() ); }
           // Vrstica z imenom paketa je prisotna pri vseh kolicinah (tudi 1x), da kartica ob preklopu ne skoci.
           $ima_pk = false;
           foreach ( $x['ponudbe'] as $po ) { if ( $po['paket'] !== '' ) { $ima_pk = true; } }
@@ -169,11 +169,11 @@ $st = 0;
                 <div class="nbf-dd">
                   <select class="nbf-sel" data-polje="<?php echo esc_attr( $a['p'] ); ?>" data-ime="<?php echo esc_attr( $a['ime'] ); ?>" aria-label="<?php echo esc_attr( $a['ime'] ); ?>" tabindex="-1">
                     <option value=""><?php echo esc_html( $a['ime'] ); ?></option>
-                    <?php foreach ( $a['v'] as $v ) : ?><option value="<?php echo esc_attr( $v[0] ); ?>"><?php echo esc_html( $v[1] ); ?></option><?php endforeach; ?>
+                    <?php foreach ( $a['v'] as $v ) : $rv = ! empty( $a['oos'] ) && in_array( (string) $v[0], (array) $a['oos'], true ); ?><option value="<?php echo esc_attr( $v[0] ); ?>"<?php echo $rv ? ' data-rv="1"' : ''; ?>><?php echo esc_html( $rv && function_exists( 'noriks_rv_napis' ) ? noriks_rv_napis( $v[1] ) : $v[1] ); ?></option><?php endforeach; ?>
                   </select>
                   <button type="button" class="nbf-dd__g" aria-haspopup="listbox" aria-expanded="false"><i class="nbf-dd__b" hidden></i><span class="nbf-dd__n"><?php echo esc_html( $a['ime'] ); ?></span></button>
                   <div class="nbf-dd__l" role="listbox" aria-label="<?php echo esc_attr( $a['ime'] ); ?>">
-                    <?php foreach ( $a['v'] as $vi => $v ) : $barva = ! empty( $a['b'][ $vi ] ) ? $a['b'][ $vi ] : ''; ?><div class="nbf-dd__o" role="option" data-v="<?php echo esc_attr( $v[0] ); ?>"<?php if ( $barva ) : ?> data-b="<?php echo esc_attr( $barva ); ?>"<?php endif; ?>><?php if ( $barva ) : ?><i style="background:<?php echo esc_attr( $barva ); ?>"></i><?php endif; ?><span><?php echo esc_html( $v[1] ); ?></span></div><?php endforeach; ?>
+                    <?php foreach ( $a['v'] as $vi => $v ) : $barva = ! empty( $a['b'][ $vi ] ) ? $a['b'][ $vi ] : ''; ?><?php $rv = ! empty( $a['oos'] ) && in_array( (string) $v[0], (array) $a['oos'], true ); ?><div class="nbf-dd__o<?php echo $rv ? ' je-razprodano' : ''; ?>" role="option" data-v="<?php echo esc_attr( $v[0] ); ?>"<?php if ( $barva ) : ?> data-b="<?php echo esc_attr( $barva ); ?>"<?php endif; ?>><?php if ( $barva ) : ?><i style="background:<?php echo esc_attr( $barva ); ?>"></i><?php endif; ?><span><?php echo esc_html( $rv && function_exists( 'noriks_rv_napis' ) ? noriks_rv_napis( $v[1] ) : $v[1] ); ?></span></div><?php endforeach; ?>
                   </div>
                 </div>
                 <?php endforeach; ?>
@@ -283,6 +283,8 @@ $st = 0;
 .nbf .nbf-dd.je-izbrano button.nbf-dd__g{color:#16181d;font-weight:700}
 .nbf .nbf-dd button.nbf-dd__g:hover,.nbf .nbf-dd button.nbf-dd__g:focus,.nbf .nbf-dd.je-odprt button.nbf-dd__g{outline:none;border-color:#16181d;background-color:#fff;color:#16181d}
 .nbf .nbf-dd select.nbf-sel--err ~ button.nbf-dd__g{border-color:#d92d20;background-color:#fff5f4}
+.nbf .nbf-dd .nbf-dd__o.je-razprodano{color:#9aa0a6}
+.nbf .nbf-dd .nbf-dd__o.je-razprodano span{text-decoration:none;font-weight:500}
 .nbf-dd__b{flex:0 0 20px;width:20px;height:20px;border-radius:4px;border:1px solid rgba(0,0,0,.2);display:block;box-sizing:border-box}
 .nbf-dd__b[hidden]{display:none}
 .nbf-dd__n{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -456,6 +458,14 @@ $st = 0;
       var nm = vModalu.querySelector('.nbf-m__err'); if (nm) { nm.textContent = ''; }
     }
     var n = k.querySelector('.nbf-k__err'); if (n) { n.textContent = ''; }
+    // razprodana velikost: izbira ostane, pod izbirnikom pa takoj pise, da je ni na zalogi
+    var izb = e.target.options[e.target.selectedIndex];
+    if (izb && izb.getAttribute('data-rv') && T.rv) {
+      var spor = T.rv.replace('{V}', e.target.value);
+      e.target.classList.add('nbf-sel--err');
+      if (n) { n.textContent = spor; }
+      if (vModalu) { var nm2 = vModalu.querySelector('.nbf-m__err'); if (nm2) { nm2.textContent = spor; } }
+    }
   });
 
   // ---- modal "Poglej vec" ----
@@ -480,6 +490,9 @@ $st = 0;
         var manjka = null;
         modal.querySelectorAll('.nbf-m__ctrl select.nbf-sel').forEach(function (s) { if (!s.value && !manjka) { manjka = s; } });
         if (manjka) { manjka.classList.add('nbf-sel--err'); nm.textContent = (T.izberi || '{A}').replace('{A}', manjka.getAttribute('data-ime')); try { manjka.parentNode.querySelector('.nbf-dd__g').focus(); } catch (x) {} return; }
+        var razpM = null;
+        modal.querySelectorAll('.nbf-m__ctrl select.nbf-sel').forEach(function (s) { var o = s.options[s.selectedIndex]; if (!razpM && o && o.getAttribute('data-rv')) { razpM = s; } });
+        if (razpM && T.rv) { razpM.classList.add('nbf-sel--err'); nm.textContent = T.rv.replace('{V}', razpM.value); return; }
         gm.classList.add('je-zaseden'); gm.textContent = T.dodajam || '…';
         g.click();
         var n = 0, cakaj = setInterval(function () {
@@ -597,6 +610,16 @@ $st = 0;
       manjka.classList.add('nbf-sel--err');
       nap.textContent = (T.izberi || '{A}').replace('{A}', manjka.getAttribute('data-ime'));
       try { manjka.parentNode.querySelector('.nbf-dd__g').focus(); } catch (x) {}
+      return;
+    }
+    var razp = null;
+    k.querySelectorAll('select.nbf-sel').forEach(function (s) {
+      var o = s.options[s.selectedIndex];
+      if (!razp && o && o.getAttribute('data-rv')) { razp = s; }
+    });
+    if (razp && T.rv) {
+      razp.classList.add('nbf-sel--err');
+      nap.textContent = T.rv.replace('{V}', razp.value);
       return;
     }
 
