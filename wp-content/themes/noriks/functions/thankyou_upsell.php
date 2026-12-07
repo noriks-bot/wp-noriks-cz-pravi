@@ -320,6 +320,11 @@ function noriks_handle_add_upsell() {
     // Get the actual product (variation or simple)
     $product = $variation_id ? wc_get_product( $variation_id ) : wc_get_product( $product_id );
     if ( ! $product ) wp_send_json_error( 'Produkt nenalezen' );
+    // 7. 12. 2026: razprodana razlicica crne majice (250), npr. L, se ne doda (functions/razprodano.php)
+    if ( $variation_id && 250 === (int) $product_id && ! $product->is_in_stock() ) {
+        $rv_a = $product->get_attributes(); $rv_v = strtoupper( (string) end( $rv_a ) );
+        wp_send_json_error( function_exists( 'noriks_rv_sporocilo' ) ? noriks_rv_sporocilo( $rv_v ) : 'Out of stock' );
+    }
 
     // Duplicate check
     $check_product_id = $variation_id ? $product_id : $product->get_id();
