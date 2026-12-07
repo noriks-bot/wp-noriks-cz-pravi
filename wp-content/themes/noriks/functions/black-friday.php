@@ -138,7 +138,13 @@ function noriks_bf_bozic() {
 
 /** SKU-ji novih izdelkov (enaki na vseh trgih). */
 function noriks_bf_skus() {
-    return array( 'NORIKS-KOMPSFIT', 'NORIKS-KNEEFIX', 'NORIKS-KIDSNEST', 'NORIKS-ORTOPAS', 'NORIKS-KOMZIPS', 'NORIKS-FISIOREST', 'NORIKS-CLOATH', 'NORIKS-BUNION', 'NORIKS-CONTROLPRO', 'NORIKS-PAL', 'NORIKS-SLIM', 'NORIKS-RED', 'NORIKS-ERGOSIT', 'NORIKS-SNUG', 'NORIKS-CLOUD', 'NORIKS-KNEEHEAT', 'NORIKS-SLABPROOF', 'NORIKS-HYD', 'NORIKS-BOWL', 'NORIKS-SLIM-2', 'NORIKS-WINECOOLER', 'NORIKS-KOMPWOM', 'NORIKS-PREGNANCY', 'NORIKS-NORIKSHERS' );
+    $skus = array( 'NORIKS-KOMPSFIT', 'NORIKS-KNEEFIX', 'NORIKS-KIDSNEST', 'NORIKS-ORTOPAS', 'NORIKS-KOMZIPS', 'NORIKS-FISIOREST', 'NORIKS-CLOATH', 'NORIKS-BUNION', 'NORIKS-CONTROLPRO', 'NORIKS-PAL', 'NORIKS-SLIM', 'NORIKS-RED', 'NORIKS-ERGOSIT', 'NORIKS-SNUG', 'NORIKS-CLOUD', 'NORIKS-KNEEHEAT', 'NORIKS-SLABPROOF', 'NORIKS-HYD', 'NORIKS-BOWL', 'NORIKS-SLIM-2', 'NORIKS-WINECOOLER', 'NORIKS-KOMPWOM', 'NORIKS-PREGNANCY', 'NORIKS-NORIKSHERS' );
+    // 7. 12. 2026 (Dejan): na bozicnih straneh (christmas*, xmas*) ni izdelkov CLOUD, HERS in FIT Woman [bozic-brez-3 2026-12-07]
+    $stran = noriks_bf_stran();
+    if ( isset( $stran['dogodek'] ) && 'bo' === $stran['dogodek'] ) {
+        $skus = array_values( array_diff( $skus, array( 'NORIKS-CLOUD', 'NORIKS-NORIKSHERS', 'NORIKS-KOMPWOM' ) ) );
+    }
+    return $skus;
 }
 
 /** Prag brezplacne dostave iz dostavnih con (0 = ni brezplacne dostave). */
