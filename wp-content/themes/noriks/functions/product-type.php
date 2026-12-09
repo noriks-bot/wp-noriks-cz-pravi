@@ -71,6 +71,9 @@ function noriks_product_type_map() : array {
         'gordura' => array( 'orto-gordura' ),
         'leash' => array( 'orto-leash' ),
         'kneesleeve' => array( 'orto-kneesleeve' ),
+        // NORIKS Grandpa (smucarska maska, 3 obrazi) + AquaStraw (filtrska slamica) — port 9. 12. 2026
+        'grandpa' => array( 'orto-grandpa' ),
+        'straw' => array( 'orto-straw' ),
         // NORIKS Slim — oblikujuce gacice visokog struka (boja + velicina).
         'mamafit'                     => array( 'orto-mamafit' ),
         'slim'                     => array( 'orto-slim', 'slim' ),

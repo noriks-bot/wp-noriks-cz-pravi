@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( ! function_exists( 'noriks_port6_tip' ) ) {
 	function noriks_port6_tip( $product_id = null ) {
 		if ( ! function_exists( 'noriks_is_type' ) ) { return ''; }
-		foreach ( array( 'tank', 'utilitypants', 'puretitan', 'gordura', 'leash', 'kneesleeve' ) as $t ) {
+		foreach ( array( 'tank', 'utilitypants', 'puretitan', 'gordura', 'leash', 'kneesleeve', 'grandpa', 'straw' ) as $t ) {
 			if ( noriks_is_type( $t, $product_id ) ) { return $t; }
 		}
 		return '';

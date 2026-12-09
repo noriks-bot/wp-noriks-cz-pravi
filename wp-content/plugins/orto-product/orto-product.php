@@ -497,7 +497,7 @@ function gck_render_bundle_selector() {
         : array();
     // NORIKS ShiftClog + ShapeShorts (Dejan 30.11.): premium kartice ponud kot na HR - slicica izdelka,
     // opisni naslov (tekst_1), vrstica s prihrankom, znacka nad 3. kartico; izbirnika velikost + boja pod izdelkom.
-    $gck_premium_cards = has_term( array( 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve' ), 'product_cat', $product_id );
+    $gck_premium_cards = has_term( array( 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-grandpa', 'orto-straw' ), 'product_cat', $product_id );
     $gck_offer_imgs    = array();
     if ( $gck_premium_cards ) {
         $gck_thumb = get_the_post_thumbnail_url( $product_id, 'woocommerce_thumbnail' );
@@ -507,6 +507,8 @@ function gck_render_bundle_selector() {
         if ( has_term( 'orto-shapeshorts', 'product_cat', $product_id ) ) {
             $gck_kart .= 'shapeshorts/noriks-shapeshorts-kartica-v2-';
             $gck_offer_imgs = array( $gck_kart . '1.webp', $gck_kart . '2.webp', $gck_kart . '3.webp' );
+        } elseif ( has_term( array( 'orto-grandpa', 'orto-straw' ), 'product_cat', $product_id ) ) {
+            // Grandpa + AquaStraw (9. 12.): v kartici glavna slika izdelka, kot na HR.
         } elseif ( function_exists( 'noriks_port6_tip' ) && ( $gck_p6 = noriks_port6_tip( $product_id ) ) ) {
             // 6 izdelkov s HR (3. 12.): barvo menja gck_port6_js
             $gck_p6_im = array( 'gordura' => 'shapebody' );
@@ -519,10 +521,10 @@ function gck_render_bundle_selector() {
         }
         $gck_offer_badges = array( 2 => 'NEJLEPŠÍ NABÍDKA' );
     }
-    $gck_no_attrs    = has_term( array( 'orto-leash', 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-winecooler', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-ortopedski-jastuk' ), 'product_cat', $product_id );
+    $gck_no_attrs    = has_term( array( 'orto-straw', 'orto-leash', 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-winecooler', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-ortopedski-jastuk' ), 'product_cat', $product_id );
     $gck_single_size = has_term( array( 'orto-puretitan', 'orto-ortopas', 'orto-kidsnest' ), 'product_cat', $product_id );
     // Samo boja (brez velicine): NORIKS Snug — sicer bi pogoj "manj kot dve lastnosti" izbirnik zavrnil.
-    $gck_single_color = has_term( array( 'orto-snug', 'orto-mamabelt' ), 'product_cat', $product_id );
+    $gck_single_color = has_term( array( 'orto-snug', 'orto-mamabelt', 'orto-grandpa' ), 'product_cat', $product_id );
 
     // SHGIFTS (orto-majica-darila): the SAME split-garment selector as SHBOX,
     // extended to 3 garment groups (4 trička + 1 boxerky + 1 pár ponožek). Gated
@@ -925,7 +927,7 @@ function gck_render_bundle_selector() {
 
     <?php
     // Your extra conditional style block (kept)
-    if (  !has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-starter', 'orto-majice', 'orto-bokserice', 'orto-kompresijske-carape', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-majica-darila', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id )  )   :
+    if (  !has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-grandpa', 'orto-straw', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-starter', 'orto-majice', 'orto-bokserice', 'orto-kompresijske-carape', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-majica-darila', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id )  )   :
     ?>
         <style>
           .bundle-option { border: 2px solid #ededed; background: #f4f4f4b0  !important; border-radius: 4px; }
@@ -1021,7 +1023,7 @@ function gck_render_bundle_selector() {
     
 
     <div class="gck-benefits-box">
-        <?php if ( ! has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id ) ) : // hide benefits list for back belt + bunion + fisiorest + leak boxers + kompresijske majice + orthopedic pillow + kidsnest ?>
+        <?php if ( ! has_term( array( 'orto-red', 'orto-kneeheat', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-grandpa', 'orto-straw', 'orto-kompwom', 'orto-slim', 'orto-snug', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-ortopas', 'orto-kneefix', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-leak-boxers', 'orto-kompresijske-majice', 'orto-ortopedski-jastuk', 'orto-kidsnest' ), 'product_cat', $product_id ) ) : // hide benefits list for back belt + bunion + fisiorest + leak boxers + kompresijske majice + orthopedic pillow + kidsnest ?>
         <ul class="gck-benefits-list">
             <?php if ( !has_term( array( 'orto-bokserice', 'orto-bokserice2', 'starter-paketi' ), 'product_cat', $product_id ) ) : ?>
                 <li><span class="gck-check">✔</span> <strong>Perfektní padnutí</strong></li>
@@ -1372,7 +1374,7 @@ function gck_render_bundle_selector() {
         </style>
     <?php endif; ?>
 
-    <?php if ( has_term( array( 'orto-red', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve' ), 'product_cat', $product_id ) ) : ?>
+    <?php if ( has_term( array( 'orto-red', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-grandpa', 'orto-straw' ), 'product_cat', $product_id ) ) : ?>
     <style>
       /* NORIKS RedRelief: razmak izmedu kartica mora biti jednak izmedu svih ponuda.
          Inline margin-top: 25px na drugoj kartici radio je veci razmak 1-2 nego 2-3. */
@@ -1381,7 +1383,7 @@ function gck_render_bundle_selector() {
     </style>
     <?php endif; ?>
 
-    <?php if ( has_term( array( 'orto-snug', 'orto-kompwom', 'orto-slim', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve' ), 'product_cat', $product_id ) ) :
+    <?php if ( has_term( array( 'orto-snug', 'orto-kompwom', 'orto-slim', 'orto-pal', 'orto-bowl', 'orto-mamabelt', 'orto-winecooler', 'orto-slabproof', 'orto-tradesman', 'orto-shiftclog', 'orto-shapeshorts', 'orto-tank', 'orto-utilitypants', 'orto-puretitan', 'orto-gordura', 'orto-leash', 'orto-kneesleeve', 'orto-grandpa', 'orto-straw' ), 'product_cat', $product_id ) ) :
     ?>
     <style>
       /* rijec "Ukupno:" ne treba — cijena govori sama za sebe */
@@ -1462,6 +1464,15 @@ function gck_render_bundle_selector() {
       #bundle-selector .bundle-pair select,
       #bundle-selector .bundle-pair .gck-extra-select { border-color: #a3336b !important; color: #2b1622 !important; }
       .gck-size-link { color: #a3336b !important; }
+    </style>
+    <?php endif; ?>
+
+    <?php if ( has_term( array( 'orto-grandpa' ), 'product_cat', $product_id ) ) : ?>
+    <style>
+      /* NORIKS Grandpa: 3 obrazi kot krogci s slicico obraza (izbira po data-value, ker se razred iz imena na nekaterih trgih kodira). */
+      .swatch[data-value="Bezzubý Gary"] .swatch-circle, #bundle-selector .swatch[data-value="Bezzubý Gary"] .swatch-circle { background: #c9a58b url('<?php echo esc_url( get_template_directory_uri() . '/img/grandpa/' ); ?>noriks-grandpa-krezubi-gary-ikona.webp') center/cover no-repeat !important; }
+      .swatch[data-value="Kníratý Manny"] .swatch-circle, #bundle-selector .swatch[data-value="Kníratý Manny"] .swatch-circle { background: #c9a58b url('<?php echo esc_url( get_template_directory_uri() . '/img/grandpa/' ); ?>noriks-grandpa-brkati-manny-ikona.webp') center/cover no-repeat !important; }
+      .swatch[data-value="Děda Gordon"] .swatch-circle, #bundle-selector .swatch[data-value="Děda Gordon"] .swatch-circle { background: #c9a58b url('<?php echo esc_url( get_template_directory_uri() . '/img/grandpa/' ); ?>noriks-grandpa-djed-gordon-ikona.webp') center/cover no-repeat !important; }
     </style>
     <?php endif; ?>
 
