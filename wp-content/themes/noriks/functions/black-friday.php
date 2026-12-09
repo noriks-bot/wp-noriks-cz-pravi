@@ -13,6 +13,9 @@
  *   /black-friday-combo/   3x KOMPSFIT (po barvah) + 3 enojne majice, ena cena za kos (limeta)
  *   /cyber-monday-combo/   isto za Cyber Monday                          (cian)
  *   /christmas…/ in /xmas…/  bozicne kopije vseh BF in CM strani (3. 12. 2026), glej noriks_bf_bozic()
+ *   /christmas-boxers/        enojne bokserice po eni ceni za kos (9. 12. 2026)
+ *   /christmas-boxers-packs/  paketi bokseric z bozicnim znizanjem (9. 12. 2026)
+ *   /christmas-sets/          kompleti majice + bokserice z bozicnim znizanjem (9. 12. 2026)
  *
  * Po vzoru fitocanin.com/pages/black-friday-2026: temen hero, tekoci trak, kartice
  * z redno ceno, BF popustom in koncno ceno. Cen NE spreminjamo — stran prikaze
@@ -48,10 +51,14 @@ function noriks_bf_strani() {
         'christmas'         => array( 'naslov' => 'Vánoční akce', 'tip' => 'vse', 'slog' => 'jelka', 'dogodek' => 'bo' ),
         'christmas-basics'  => array( 'naslov' => 'Vánoční akce Basics', 'tip' => 'basics', 'slog' => 'bordo', 'dogodek' => 'bo' ),
         'christmas-shirts'  => array( 'naslov' => 'Vánoční akce Shirts', 'tip' => 'majice', 'slog' => 'noc', 'dogodek' => 'bo' ),
-        'christmas-boxers'  => array( 'naslov' => 'Vánoční akce Boxers', 'tip' => 'bokserice', 'slog' => 'sneg', 'dogodek' => 'bo' ),
+        'christmas-boxers'  => array( 'naslov' => 'Vánoční akce Boxers', 'tip' => 'bokserice-kos', 'slog' => 'sneg', 'dogodek' => 'bo' ),
         'christmas-top9'    => array( 'naslov' => 'Vánoční akce Top 9', 'tip' => 'top9', 'slog' => 'bordo', 'dogodek' => 'bo' ),
         'christmas-tees'    => array( 'naslov' => 'Vánoční akce Tees', 'tip' => 'enojne', 'slog' => 'jelka', 'dogodek' => 'bo' ),
         'christmas-combo'   => array( 'naslov' => 'Vánoční akce Combo', 'tip' => 'kombo', 'slog' => 'noc', 'dogodek' => 'bo' ),
+        // 9. 12. 2026 (Dejan): bozicne strani z boksericami [bozic-bokserice 2026-12-09] — christmas-boxers = enojne bokserice po eni ceni za kos (zgoraj),
+        // christmas-boxers-packs = paketi bokseric, christmas-sets = kompleti majice + bokserice; oboje z bozicnim znizanjem kot ostale strani.
+        'christmas-boxers-packs' => array( 'naslov' => 'Vánoční akce Boxers Packs', 'tip' => 'bokserice-paketi', 'slog' => 'jelka', 'dogodek' => 'bo' ),
+        'christmas-sets'    => array( 'naslov' => 'Vánoční akce Sets', 'tip' => 'kompleti', 'slog' => 'bordo', 'dogodek' => 'bo' ),
         'xmas'              => array( 'naslov' => 'Vánoční akce', 'tip' => 'novi', 'slog' => 'sneg', 'dogodek' => 'bo' ),
         'xmas-basics'       => array( 'naslov' => 'Vánoční akce Basics', 'tip' => 'oblacila', 'slog' => 'jelka', 'dogodek' => 'bo' ),
         'xmas-combo'        => array( 'naslov' => 'Vánoční akce Combo', 'tip' => 'kombo', 'slog' => 'bordo', 'dogodek' => 'bo' ),
@@ -109,6 +116,9 @@ function noriks_bf_l() {
         'sub_ob'     => 'Trička za akční ceny – na jednom místě.',
         'sub_kos'    => 'Všechna trička po {C} za kus – barvy a velikosti kombinujte libovolně.',
         'kos_b'      => 'PO {C}',
+        'sub_kos_box' => 'Všechny boxerky po {C} za kus – barvy a velikosti kombinujte libovolně.',
+        'w_kom'      => 'SADY',
+        'sub_kom'    => 'Sady triček a boxerek za akční ceny – vyberte si velikosti a objednejte.',
     );
 }
 
@@ -131,6 +141,7 @@ function noriks_bf_bozic() {
         'sub2'       => 'Trička a pracovní ponožky za vánoční ceny – na jednom místě.',
         'sub_maj'    => 'Trička za vánoční ceny – vyberte si velikost a objednejte.',
         'sub_box'    => 'Boxerky za vánoční ceny – vyberte si velikost a objednejte.',
+        'sub_kom'    => 'Sady triček a boxerek za vánoční ceny – vyberte si velikosti a objednejte.',
         'sub_top'    => 'Devět nejprodávanějších produktů za vánoční ceny.',
         'sub_ob'     => 'Trička za vánoční ceny – na jednom místě.',
     );
@@ -249,12 +260,33 @@ function noriks_bf_je_enojna( $p ) {
     return $p && preg_match( '/^NORIKS-ONE-[A-Z]+$/', strtoupper( (string) $p->get_sku() ) ) === 1;
 }
 
+/** Cena za kos na strani enojnih bokseric (/christmas-boxers/), v valuti trga. [bozic-bokserice 2026-12-09] */
+function noriks_bf_kos_cena_bokserice() {
+    return (float) apply_filters( 'noriks_bf_kos_cena_bokserice', 149 );
+}
+/** Ali je izdelek enojna bokserica (vsaka barva svoj izdelek: NORIKS-BOXERS-BLACK, -BLUE ...; ne UPSELL in ne ORTO strani ponudb). */
+function noriks_bf_je_enojna_bokserica( $p ) {
+    return $p && preg_match( '/^NORIKS-BOXERS-(BLACK|BLUE|GREEN|RED|GRAY|GREY)$/', strtoupper( (string) $p->get_sku() ) ) === 1;
+}
+/**
+ * Stikalo za gradnjo kartic: true samo med sestavljanjem razdelka strani z boksericami
+ * (christmas-boxers, christmas-boxers-packs, christmas-sets). Na vseh ostalih straneh se naprej velja pravilo z 22. 11. (brez bokseric).
+ */
+function noriks_bf_bokserice_dovoljene( $nastavi = null ) {
+    static $d = false;
+    if ( $nastavi !== null ) { $d = (bool) $nastavi; }
+    return $d;
+}
+
 /**
  * Fiksna cena za kos, ce je nakup s strani enojnih majic IN je izdelek res enojna majica
  * (stran pride iz zahteve, zato izdelek preverimo — drug izdelek te cene ne dobi). Sicer 0.
  */
 function noriks_bf_fiksna_cena( $slug, $product_id ) {
     $strani = noriks_bf_strani();
+    if ( isset( $strani[ $slug ] ) && 'bokserice-kos' === $strani[ $slug ]['tip'] ) {   // 9. 12. 2026: enojne bokserice po eni ceni za kos
+        return noriks_bf_je_enojna_bokserica( wc_get_product( $product_id ) ) ? noriks_bf_kos_cena_bokserice() : 0.0;
+    }
     if ( ! isset( $strani[ $slug ] ) || ! in_array( $strani[ $slug ]['tip'], array( 'enojne', 'kombo' ), true ) ) { return 0.0; }
     $p = wc_get_product( $product_id );
     if ( noriks_bf_je_enojna( $p ) ) { return noriks_bf_kos_cena(); }
@@ -571,7 +603,7 @@ function noriks_bf_je_bokserica( $p ) {
 
 function noriks_bf_kartica( $p, $fiksna = 0, $barva = '' ) {
     if ( ! $p || $p->get_status() !== 'publish' || ! $p->is_in_stock() ) { return null; }
-    if ( noriks_bf_je_bokserica( $p ) ) { return null; }   // 22. 11. 2026: bokseric na BF straneh ni
+    if ( noriks_bf_je_bokserica( $p ) && ! noriks_bf_bokserice_dovoljene() ) { return null; }   // 22. 11. 2026: bokseric na BF straneh ni; 9. 12. 2026: razen na bozicnih straneh bokseric
     $id = $p->get_id();
     $k  = array( 'p' => $p, 'nacin' => 'ogled', 'attrs' => array(), 'offer' => '', 'kos' => 1, 'paket' => '', 'ponudbe' => array(), 'vsebina' => false );
     $red = 0; $akc = 0; $orto = false; $enota = 0;
@@ -864,6 +896,50 @@ function noriks_bf_kombo() {
     uasort( $ostale, function ( $a, $b ) { return $b['prodaja'] <=> $a['prodaja']; } );
     foreach ( array_merge( array_values( $prve ), array_slice( array_values( $ostale ), 0, NORIKS_BF_KOMBO_MAJIC - count( $prve ) ) ) as $k ) { $ven[] = $k; }
     return $ven;
+}
+
+/** Enojne bokserice (vsaka barva svoj izdelek) po eni ceni za kos, po prodaji padajoce. [bozic-bokserice 2026-12-09] */
+function noriks_bf_enojne_bokserice() {
+    $ven = array();
+    if ( ! function_exists( 'wc_get_product_id_by_sku' ) ) { return $ven; }
+    $cena = noriks_bf_kos_cena_bokserice();
+    noriks_bf_bokserice_dovoljene( true );
+    foreach ( array( 'BLACK', 'GRAY', 'BLUE', 'GREEN', 'RED' ) as $i => $barva ) {
+        $id = wc_get_product_id_by_sku( 'NORIKS-BOXERS-' . $barva );
+        $p  = $id ? wc_get_product( $id ) : null;
+        if ( ! $p || ! $p->is_type( 'variable' ) ) { continue; }
+        $k = noriks_bf_kartica( $p, $cena );
+        if ( ! $k || $k['nacin'] !== 'var' ) { continue; }
+        $k['vrsta'] = $i;
+        $ven[] = $k;
+    }
+    noriks_bf_bokserice_dovoljene( false );
+    return noriks_bf_uredi( $ven );
+}
+
+/**
+ * Objavljeni variabilni izdelki, katerih SKU se zacne z $zacetek, po prodaji padajoce — z obicajnim znizanjem strani.
+ * 'NORIKS-BOX-' = paketi bokseric, 'NORIKS-BUNDLE-SH' = kompleti majice + bokserice. Izbor je po SKU (enak na vseh trgih),
+ * ker so kategorije po trgih razlicne. Izdelki, skriti iz kataloga (posebne ponudbe), niso vkljuceni. [bozic-bokserice 2026-12-09]
+ */
+function noriks_bf_po_sku( $zacetek ) {
+    $ven = array();
+    $zacetek = strtoupper( (string) $zacetek );
+    if ( $zacetek === '' || ! function_exists( 'wc_get_product' ) ) { return $ven; }
+    $ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 100, 'fields' => 'ids', 'no_found_rows' => true, 'orderby' => 'ID', 'order' => 'ASC', 'meta_query' => array( array( 'key' => '_sku', 'value' => $zacetek, 'compare' => 'LIKE' ) ) ) );
+    noriks_bf_bokserice_dovoljene( true );
+    $n = 0;
+    foreach ( (array) $ids as $id ) {
+        $p = wc_get_product( $id );
+        if ( ! $p || ! $p->is_type( 'variable' ) || strpos( strtoupper( (string) $p->get_sku() ), $zacetek ) !== 0 ) { continue; }
+        if ( 'hidden' === $p->get_catalog_visibility() ) { continue; }
+        $k = noriks_bf_kartica( $p );
+        if ( ! $k ) { continue; }
+        $k['vrsta'] = $n++;
+        $ven[] = $k;
+    }
+    noriks_bf_bokserice_dovoljene( false );
+    return noriks_bf_uredi( $ven );
 }
 
 /** Najbolj prodajani izdelki nasploh (novi + majice in bokserice skupaj). */

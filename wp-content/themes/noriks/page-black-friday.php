@@ -32,6 +32,19 @@ switch ( $tip ) {
         $sub = $l['sub_maj'];
         $razdelki[] = array( 'k' => 'BLACK FRIDAY · ' . $l['w_maj'], 'a' => $l['w_maj'], 'b' => $l['akcija'], 'izdelki' => noriks_bf_oblacila( array( 'majice', 'majica-darila' ) ) );
         break;
+    case 'bokserice-kos':      // 9. 12. 2026: enojne bokserice po eni ceni za kos [bozic-bokserice 2026-12-09]
+        $C   = trim( html_entity_decode( wp_strip_all_tags( wc_price( noriks_bf_kos_cena_bokserice() ) ), ENT_QUOTES, 'UTF-8' ) );
+        $sub = str_replace( '{C}', $C, $l['sub_kos_box'] );
+        $razdelki[] = array( 'k' => 'BLACK FRIDAY · ' . $l['w_box'], 'a' => $l['w_box'], 'b' => str_replace( '{C}', $C, $l['kos_b'] ), 'izdelki' => noriks_bf_enojne_bokserice() );
+        break;
+    case 'bokserice-paketi':   // 9. 12. 2026: paketi bokseric z bozicnim znizanjem
+        $sub = $l['sub_box'];
+        $razdelki[] = array( 'k' => 'BLACK FRIDAY · ' . $l['w_box'], 'a' => $l['w_box'], 'b' => $l['akcija'], 'izdelki' => noriks_bf_po_sku( 'NORIKS-BOX-' ) );
+        break;
+    case 'kompleti':           // 9. 12. 2026: kompleti majice + bokserice z bozicnim znizanjem
+        $sub = $l['sub_kom'];
+        $razdelki[] = array( 'k' => 'BLACK FRIDAY · ' . $l['w_kom'], 'a' => $l['w_kom'], 'b' => $l['akcija'], 'izdelki' => noriks_bf_po_sku( 'NORIKS-BUNDLE-SH' ) );
+        break;
     case 'novi':
         $razdelki[] = array( 'k' => $l['sek_k'], 'a' => $l['sek_a'], 'b' => $l['sek_b'], 'izdelki' => noriks_bf_novi() );
         break;
@@ -81,8 +94,8 @@ $trak[] = $l['trak_30'];
 $js = array( 'dodajam' => $l['dodajam'], 'dodano' => $l['dodano'], 'dodaj' => $l['dodaj'], 'izberi' => $l['izberi'], 'napaka' => $l['napaka'], 'zapri' => $l['zapri'], 'nalagam' => $l['nalagam'], 'poglej' => $l['poglej'], 'placilo' => $l['placilo'], 'rv' => function_exists( 'noriks_rv_sporocilo' ) ? noriks_rv_sporocilo( '{V}' ) : '' );
 $st = 0;
 ?>
-<!-- nbf 2026-12-03-bozic -->
-<div class="nbf nbf--<?php echo esc_attr( $stran['slog'] ); ?> nbf--<?php echo esc_attr( $tip === 'kombo' ? 'enojne nbf--kombo' : $tip ); ?> nbf--<?php echo $bo ? 'bo' : ( $cm ? 'cm' : 'bf' ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-stran="<?php echo esc_attr( $stran['slug'] ); ?>" data-t="<?php echo esc_attr( wp_json_encode( $js ) ); ?>">
+<!-- nbf 2026-12-03-bozic --><!-- nbf-bokserice 2026-12-09 -->
+<div class="nbf nbf--<?php echo esc_attr( $stran['slog'] ); ?> nbf--<?php echo esc_attr( $tip === 'kombo' ? 'enojne nbf--kombo' : ( $tip === 'bokserice-kos' ? 'enojne' : $tip ) ); ?> nbf--<?php echo $bo ? 'bo' : ( $cm ? 'cm' : 'bf' ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-stran="<?php echo esc_attr( $stran['slug'] ); ?>" data-t="<?php echo esc_attr( wp_json_encode( $js ) ); ?>">
 
   <section class="nbf-hero">
     <?php if ( $bo ) : // bozicni hero: lucke, sneg, jelke; dolge besede (GR, HU, PL, SK, CZ, RO) dobijo manjso pisavo
