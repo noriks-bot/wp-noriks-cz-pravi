@@ -962,6 +962,38 @@ function noriks_bf_po_sku( $zacetek ) {
     return noriks_bf_uredi( $ven );
 }
 
+/**
+ * Stran paketov bokseric (9. 12. 2026, Dejan): 4 vrste po 4 kartice — 12 razlicnih paketov bokseric (ne vsi:
+ * najvec 3 paketi po 3 in 5 kosov ter po 2 paketa po 7, 10 in 15 kosov; v vsaki velikosti najbolje prodajani),
+ * urejeno od manjsih k vecjim, v zadnji vrsti pa 3 najbolje prodajani paketi majic in SlabProof nogavice.
+ * Stevilo kosov paketa je iz vsebine paketa (SKU je na nekaterih trgih zavajajoc). [bozic-bokserice 2026-12-09-d]
+ */
+function noriks_bf_paketi_bokseric() {
+    $vsi    = noriks_bf_po_sku( 'NORIKS-BOX-' );      // po prodaji padajoce
+    $najvec = array( 3 => 3, 5 => 3, 7 => 2, 10 => 2, 15 => 2 );
+    $st = array(); $izbrani = array(); $ostali = array();
+    foreach ( $vsi as $k ) {
+        $n = 0;
+        if ( ! empty( $k['vsebina'] ) && preg_match_all( '/(\d+)x /', (string) $k['paket'], $m ) ) { $n = array_sum( array_map( 'intval', $m[1] ) ); }
+        if ( ! $n && preg_match( '/-(\d+)-/', (string) $k['p']->get_sku(), $m ) ) { $n = (int) $m[1]; }
+        $k['kosov'] = $n;
+        $ze = isset( $st[ $n ] ) ? $st[ $n ] : 0;
+        if ( isset( $najvec[ $n ] ) && $ze < $najvec[ $n ] ) { $st[ $n ] = $ze + 1; $izbrani[] = $k; } else { $ostali[] = $k; }
+    }
+    foreach ( $ostali as $k ) { if ( count( $izbrani ) >= 12 ) { break; } $izbrani[] = $k; }   // ce katere velikosti na trgu ni, dopolni z ostalimi
+    $izbrani = array_slice( $izbrani, 0, 12 );
+    usort( $izbrani, function ( $a, $b ) {
+        if ( $a['kosov'] !== $b['kosov'] ) { return $a['kosov'] <=> $b['kosov']; }
+        return $b['prodaja'] <=> $a['prodaja'];
+    } );
+    // zadnja vrsta: paketi majic + nogavice
+    $sid = function_exists( 'wc_get_product_id_by_sku' ) ? wc_get_product_id_by_sku( 'NORIKS-SLABPROOF' ) : 0;
+    $sk  = $sid ? noriks_bf_kartica( wc_get_product( $sid ) ) : null;
+    foreach ( array_slice( noriks_bf_oblacila( array( 'majice', 'majica-darila' ) ), 0, $sk ? 3 : 4 ) as $k ) { $izbrani[] = $k; }
+    if ( $sk ) { $sk['vrsta'] = -1; $izbrani[] = $sk; }
+    return $izbrani;
+}
+
 /** Najbolj prodajani izdelki nasploh (novi + majice in bokserice skupaj). */
 function noriks_bf_top( $n = 9 ) {
     $vsi = array(); $videni = array();

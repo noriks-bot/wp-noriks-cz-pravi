@@ -39,7 +39,7 @@ switch ( $tip ) {
         break;
     case 'bokserice-paketi':   // 9. 12. 2026: paketi bokseric z bozicnim znizanjem
         $sub = $l['sub_box'];
-        $razdelki[] = array( 'k' => 'BLACK FRIDAY · ' . $l['w_box'], 'a' => $l['w_box'], 'b' => $l['akcija'], 'izdelki' => noriks_bf_po_sku( 'NORIKS-BOX-' ) );
+        $razdelki[] = array( 'k' => 'BLACK FRIDAY · ' . $l['w_box'], 'a' => $l['w_box'], 'b' => $l['akcija'], 'izdelki' => noriks_bf_paketi_bokseric() );
         break;
     case 'kompleti':           // 9. 12. 2026: kompleti majice + bokserice z bozicnim znizanjem
         $sub = $l['sub_kom'];
