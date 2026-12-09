@@ -920,7 +920,7 @@ function noriks_bf_enojne_bokserice() {
 /**
  * Objavljeni variabilni izdelki, katerih SKU se zacne z $zacetek, po prodaji padajoce — z obicajnim znizanjem strani.
  * 'NORIKS-BOX-' = paketi bokseric, 'NORIKS-BUNDLE-SH' = kompleti majice + bokserice. Izbor je po SKU (enak na vseh trgih),
- * ker so kategorije po trgih razlicne. Izdelki, skriti iz kataloga (posebne ponudbe), niso vkljuceni. [bozic-bokserice 2026-12-09]
+ * ker so kategorije po trgih razlicne. Skriti posebni ponudbi (BUNDLE-SHIRTS-BOX-P-5, -P-4-1) nista vkljuceni. [bozic-bokserice 2026-12-09]
  */
 function noriks_bf_po_sku( $zacetek ) {
     $ven = array();
@@ -932,7 +932,8 @@ function noriks_bf_po_sku( $zacetek ) {
     foreach ( (array) $ids as $id ) {
         $p = wc_get_product( $id );
         if ( ! $p || ! $p->is_type( 'variable' ) || strpos( strtoupper( (string) $p->get_sku() ), $zacetek ) !== 0 ) { continue; }
-        if ( 'hidden' === $p->get_catalog_visibility() ) { continue; }
+        // posebni skriti ponudbi (2+5 za obstojece kupce) nista del teh strani; ostali izdelki so vkljuceni tudi, ce so skriti iz kataloga (kot na ostalih straneh) [bozic-bokserice 2026-12-09-b]
+        if ( 'hidden' === $p->get_catalog_visibility() && preg_match( '/^NORIKS-BUNDLE-SHIRTS-BOX-P-(5|4-1)$/', strtoupper( (string) $p->get_sku() ) ) ) { continue; }
         $k = noriks_bf_kartica( $p );
         if ( ! $k ) { continue; }
         $k['vrsta'] = $n++;
