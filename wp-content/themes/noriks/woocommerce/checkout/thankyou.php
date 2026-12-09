@@ -22,10 +22,7 @@ if ( ! function_exists( 'noriks_ty_cena' ) ) {
 // Vedno CRNA MAJICA. Izjema: ce je kupec kupil izdelek s seznama noriks_ty2_step1_products()
 // (npr. KOMPSFIT), mu ponudimo se en kos ISTEGA izdelka. Bokseric v koraku 1 ni vec (17. 11. 2026).
 $s1_cards = function_exists( 'noriks_ty2_step1_cards' ) ? noriks_ty2_step1_cards( $order ) : array();
-// 9. 12. 2026 (Dejan): kupec navadnih majic dobi SIVE BOKSERICE 1x / 3x / 5x (kot pred 17. 11.); ostali crno majico.
-$s1_bokserice = empty( $s1_cards ) && function_exists( 'noriks_ty2_s1_bokserice' ) && noriks_ty2_s1_bokserice( $order );
-$upsell_is_majice = empty( $s1_cards ) && ! $s1_bokserice;
-$upsell_boja = $s1_bokserice ? 'Šedé' : 'Černá';
+$upsell_is_majice = empty( $s1_cards );
 $s1_keys = array(); $s1_regular = array(); $s1_color = ''; $s1_sizes = array(); $s1_colors = array();
 
 if ( $s1_cards ) {
@@ -47,17 +44,6 @@ if ( $s1_cards ) {
     // izdelki z izbiro barve (npr. Slim): kupec izbere barvo in velikost
     $s1_colors = ! empty( $s1_first['pick_color'] ) ? (array) $s1_first['colors'] : array();
     $upsell_title_text = ! empty( $s1_first['bf_test'] ) ? 'Přidejte FIT kompresní tričko – speciální cena' : 'Přidejte ještě jeden kus – speciální cena';
-} elseif ( $s1_bokserice ) {
-    $upsell_product_id = 4766; // sive bokserice (variable) — isti ID dovoli streznik (noriks_handle_add_upsell)
-    $upsell_name       = 'Šedé boxerky';
-    $upsell_qty_prices = array( 1 => 119, 3 => 357, 5 => 595 );
-    $upsell_qty_names  = array( 1 => '1x Šedé boxerky', 3 => '3x Šedé boxerky', 5 => '5x Šedých boxerek' );
-    $upsell_qty_images = array(
-        1 => get_template_directory_uri() . '/img/upsell/siva-1x-v2.webp',
-        3 => get_template_directory_uri() . '/img/upsell/siva-3x-v2.png',
-        5 => get_template_directory_uri() . '/img/upsell/siva-5x-v2.png',
-    );
-    $upsell_title_text = 'Přidejte boxerky teď – 50% sleva';
 } else {
     $upsell_product_id = 250; // Crna majica (variable)
     $upsell_name       = 'Černá trička';
@@ -790,7 +776,7 @@ body.woocommerce-order-received .woocommerce {
                                         <?php $rv_moja = false; foreach ( $upsell_variations as $v ) { if ( ! empty( $v['oos'] ) && (string) $customer_size !== '' && strtolower( (string) $v['size'] ) === strtolower( (string) $customer_size ) ) { $rv_moja = true; } } ?>
                                         <?php if ( $rv_moja ) : ?><option value="" selected data-rv-izberi="1">Vyberte velikost</option><?php endif; ?>
                                         <?php foreach ( $upsell_variations as $v ) : ?>
-                                        <?php $rv_o = ! empty( $v['oos'] ); $rv_n = $upsell_boja . ', ' . $v['size']; ?>
+                                        <?php $rv_o = ! empty( $v['oos'] ); $rv_n = 'Černá, ' . $v['size']; ?>
                                         <option value="<?php echo $v['id']; ?>" <?php if ( ! $rv_o ) { selected( strtolower($v['size']), strtolower($customer_size) ); } ?><?php echo $rv_o ? ' disabled data-rv="1"' : ''; ?>><?php echo esc_html( $rv_o && function_exists( 'noriks_rv_napis' ) ? noriks_rv_napis( $rv_n ) : $rv_n ); ?></option>
                                         <?php endforeach; ?>
                                     <?php else : ?>
@@ -1186,7 +1172,7 @@ body.woocommerce-order-received .woocommerce {
             fd.append('variation_id', select ? select.value : '');
             fd.append('sale_price', '<?php echo $upsell_sale_price; ?>');
             fd.append('quantity', qty);
-            fd.append('upsell_type', '<?php echo $s1_bokserice ? 'post_purchase_step1_bokserica' : 'post_purchase_step1_majica'; ?>');
+            fd.append('upsell_type', 'post_purchase_step1_majica');
             fd.append('nonce', nonce);
             <?php endif; ?>
 
