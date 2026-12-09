@@ -285,7 +285,9 @@ function noriks_bf_bokserice_dovoljene( $nastavi = null ) {
 function noriks_bf_fiksna_cena( $slug, $product_id ) {
     $strani = noriks_bf_strani();
     if ( isset( $strani[ $slug ] ) && 'bokserice-kos' === $strani[ $slug ]['tip'] ) {   // 9. 12. 2026: enojne bokserice po eni ceni za kos
-        return noriks_bf_je_enojna_bokserica( wc_get_product( $product_id ) ) ? noriks_bf_kos_cena_bokserice() : 0.0;
+        $bp = wc_get_product( $product_id );
+        if ( noriks_bf_je_enojna_bokserica( $bp ) ) { return noriks_bf_kos_cena_bokserice(); }
+        return noriks_bf_je_enojna( $bp ) ? noriks_bf_kos_cena() : 0.0;   // enojni majici na isti strani: cena za kos strani tees
     }
     if ( ! isset( $strani[ $slug ] ) || ! in_array( $strani[ $slug ]['tip'], array( 'enojne', 'kombo' ), true ) ) { return 0.0; }
     $p = wc_get_product( $product_id );
@@ -914,7 +916,24 @@ function noriks_bf_enojne_bokserice() {
         $ven[] = $k;
     }
     noriks_bf_bokserice_dovoljene( false );
-    return noriks_bf_uredi( $ven );
+    $ven = noriks_bf_uredi( $ven );
+    // 9. 12. 2026 (Dejan): zadnja vrsta naj ne bo prazna — za boksericami se 2 najbolje prodajani enojni majici
+    // (po ceni za kos strani tees) in SlabProof nogavice; ce nogavic na trgu ni, 3 majice. [bozic-bokserice 2026-12-09-c]
+    $sid = wc_get_product_id_by_sku( 'NORIKS-SLABPROOF' );
+    $sk  = $sid ? noriks_bf_kartica( wc_get_product( $sid ) ) : null;
+    $majice = array();
+    foreach ( array( 'BLACK', 'DARKBLUE', 'WHITE', 'GRAY', 'BROWN', 'GREEN', 'BEIGE' ) as $i => $barva ) {
+        $id = wc_get_product_id_by_sku( 'NORIKS-ONE-' . $barva );
+        $p  = $id ? wc_get_product( $id ) : null;
+        if ( ! $p || ! $p->is_type( 'variable' ) ) { continue; }
+        $k = noriks_bf_kartica( $p, noriks_bf_kos_cena() );
+        if ( ! $k || $k['nacin'] !== 'var' ) { continue; }
+        $k['vrsta'] = $i;
+        $majice[] = $k;
+    }
+    foreach ( noriks_bf_uredi( $majice, $sk ? 2 : 3 ) as $k ) { $ven[] = $k; }
+    if ( $sk ) { $sk['vrsta'] = -1; $ven[] = $sk; }
+    return $ven;
 }
 
 /**
