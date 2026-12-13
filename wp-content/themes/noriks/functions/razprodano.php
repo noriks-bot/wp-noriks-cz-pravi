@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 function noriks_rv_velikosti() {
 	static $v = null;
 	if ( $v === null ) {
-		$v = array_values( array_filter( array_map( 'strval', (array) apply_filters( 'noriks_rv_velikosti', array( 'L' ) ) ) ) );
+		$v = array_values( array_filter( array_map( 'strval', (array) apply_filters( 'noriks_rv_velikosti', array( 'L', 'M' ) ) ) ) );
 	}
 	return $v;
 }
