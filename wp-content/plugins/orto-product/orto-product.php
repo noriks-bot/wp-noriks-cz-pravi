@@ -489,6 +489,9 @@ function gck_render_bundle_selector() {
     // Podnaslov ponudbe in kartus nad kartico — samo Polar NORIKS Cloth in Cloud.
     if ( has_term( array( 'orto-cloath' ), 'product_cat', $product_id ) ) {
         $gck_offer_subs = array( 'Set do koupelny', 'Balíček pro celý dům', 'Balíček pro rodinu a přátele' );
+    } elseif ( has_term( array( 'orto-winecooler' ), 'product_cat', $product_id ) ) {
+        // WineCooler 13.12.: 1+1 / 2+2 / 3+3 GRATIS - jasno, koliko kosov dobis.
+        $gck_offer_subs = array( 'Dostanete 2 kusy · platíte jen za 1', 'Dostanete 4 kusy · platíte jen za 2', 'Dostanete 6 kusů · platíte jen za 3' );
     } else {
         $gck_offer_subs = array();
     }
