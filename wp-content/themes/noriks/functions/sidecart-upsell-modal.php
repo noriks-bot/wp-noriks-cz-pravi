@@ -432,6 +432,19 @@ function noriks_upsell_modal_markup() {
             });
         }
 
+        // Razprodano 15.12.: velikost brez razlicice na zalogi je zasivljena in je ni mogoce izbrati
+        function noriksScRazprodano(attr, slug) {
+            var key = attr.taxonomy || ('attribute_' + attr.name);
+            var vs = modalData.variations || [];
+            if (!vs.length) return false;
+            var s = String(slug).toLowerCase();
+            for (var i = 0; i < vs.length; i++) {
+                var a = vs[i].attributes ? vs[i].attributes[key] : undefined;
+                if ((a === '' || String(a).toLowerCase() === s) && vs[i].is_in_stock) return false;
+            }
+            return true;
+        }
+
         function renderModal() {
             $('#noriks-modal-img').attr('src', modalData.product_image);
             $('#noriks-modal-title').text(modalData.product_name);
@@ -451,6 +464,7 @@ function noriks_upsell_modal_markup() {
                         .text(opt.name)
                         .attr('data-attr', attr.taxonomy || ('attribute_' + attr.name))
                         .attr('data-value', opt.slug);
+                    if (noriksScRazprodano(attr, opt.slug)) { $btn.addClass('out-of-stock').attr('title', 'rasprodano'); }
                     $options.append($btn);
                 });
                 $group.append($options);
@@ -462,7 +476,7 @@ function noriks_upsell_modal_markup() {
             // Auto-select first option for each attribute
             setTimeout(function() {
                 $('.noriks-attr-group').each(function() {
-                    var $firstBtn = $(this).find('.noriks-attr-btn').first();
+                    var $firstBtn = $(this).find('.noriks-attr-btn').not('.out-of-stock').first();
                     if ($firstBtn.length) {
                         $firstBtn.addClass('selected');
                         var attr = $firstBtn.data('attr');
