@@ -1062,3 +1062,4 @@ add_filter('tiny_mce_plugins', function ($plugins) {
 require_once get_template_directory() . '/functions/manuals-page.php';
 include(get_template_directory() . '/functions/black-friday.php'); // Black Friday pristajalna stran /black-friday/
 include(get_template_directory() . '/functions/razprodano.php'); // razprodane velikosti navadnih majic (L): oznaka, sporocilo, blokada
+include(get_template_directory() . '/functions/lscache-narocila.php'); // LiteSpeed: narocila ne praznijo cache domace strani in landingov
