@@ -131,7 +131,7 @@ function noriks_transition_to_processing( $order_id ) {
 }
 
 
-// ─── FAILSAFE: sweep stuck primary-hold orders (2x na dan) ──────────────
+// ─── FAILSAFE: sweep stuck primary-hold orders (vsake 3 ure) ──────────────
 // Glavni mehanizem je en wp_cron dogodek na narocilo (zgoraj). Ta se obcasno
 // izgubi in narocilo bi ostalo v primary-hold za vedno (19. 11. 2026:
 // ~5-10 % COD narocil). Zato 2x na dan (twicedaily) poberi narocila, starejsa
@@ -142,10 +142,18 @@ function noriks_transition_to_processing( $order_id ) {
 add_action( 'init', 'noriks_primary_hold_sweep_schedule', 20 );
 add_action( 'noriks_primary_hold_sweep_event', 'noriks_primary_hold_sweep' );
 
+// 16. 12. 2026: namesto 2x na dan vsake 3 ure (Dejan). [varovalka-3ure 2026-12-16]
+add_filter( 'cron_schedules', 'noriks_primary_hold_cron_3ur' );
+function noriks_primary_hold_cron_3ur( $s ) {
+    $s['noriks_3ur'] = array( 'interval' => 3 * HOUR_IN_SECONDS, 'display' => 'Vsake 3 ure' );
+    return $s;
+}
+
 function noriks_primary_hold_sweep_schedule() {
-    if ( ! wp_next_scheduled( 'noriks_primary_hold_sweep_event' ) ) {
-        wp_schedule_event( time() + 600, 'twicedaily', 'noriks_primary_hold_sweep_event' );
-    }
+    $ev = wp_get_scheduled_event( 'noriks_primary_hold_sweep_event' );
+    if ( $ev && $ev->schedule === 'noriks_3ur' ) return;
+    if ( $ev ) { wp_clear_scheduled_hook( 'noriks_primary_hold_sweep_event' ); }   // star urnik (twicedaily) zamenjaj
+    wp_schedule_event( time() + 600, 'noriks_3ur', 'noriks_primary_hold_sweep_event' );
 }
 
 function noriks_primary_hold_sweep() {
