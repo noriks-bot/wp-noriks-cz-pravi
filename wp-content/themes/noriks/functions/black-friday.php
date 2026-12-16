@@ -60,7 +60,7 @@ function noriks_bf_strani() {
         'christmas-boxers-packs' => array( 'naslov' => 'Vánoční akce Boxers Packs', 'tip' => 'bokserice-paketi', 'slog' => 'jelka', 'dogodek' => 'bo' ),
         'christmas-sets'    => array( 'naslov' => 'Vánoční akce Sets', 'tip' => 'kompleti', 'slog' => 'bordo', 'dogodek' => 'bo' ),
         // 16. 12. 2026 (Dejan): novoletna razprodaja majic — paketi majic, majice na kos po eni ceni ('kos'), majice + bokserice [novoletna 2026-12-16]
-        'new-year-shirts'   => array( 'naslov' => 'Novoroční výprodej Shirts', 'tip' => 'majice', 'slog' => 'zvezde', 'dogodek' => 'ny', 'popust' => 50 ),
+        'new-year-shirts'   => array( 'naslov' => 'Novoroční výprodej Shirts', 'tip' => 'majice', 'slog' => 'zvezde', 'dogodek' => 'ny', 'popust' => 50, 'popust_kosi' => array( 3 => 56, 6 => 62, 9 => 65, 12 => 67, 15 => 70 ) ),
         'new-year-tees'     => array( 'naslov' => 'Novoroční výprodej Tees', 'tip' => 'enojne', 'slog' => 'zvezde', 'dogodek' => 'ny', 'kos' => 129 ),
         'new-year-sets'     => array( 'naslov' => 'Novoroční výprodej Sets', 'tip' => 'kompleti', 'slog' => 'zvezde', 'dogodek' => 'ny', 'popust' => 50 ),
         'xmas'              => array( 'naslov' => 'Vánoční akce', 'tip' => 'novi', 'slog' => 'sneg', 'dogodek' => 'bo' ),
@@ -227,6 +227,34 @@ function noriks_bf_cena( $cena ) {
 }
 
 /**
+ * Stevilo majic v paketu iz SKU-ja (…-3-PACK, …-9-PACK-2, …-DOZEN = 12); 0 = ni paket. [novoletna-stopnje 2026-12-16]
+ */
+function noriks_bf_kosov_v_paketu( $p ) {
+    if ( ! $p || ! is_object( $p ) ) { return 0; }
+    if ( $p->get_parent_id() ) { $p = wc_get_product( $p->get_parent_id() ); if ( ! $p ) { return 0; } }
+    $sku = strtoupper( (string) $p->get_sku() );
+    if ( strpos( $sku, 'DOZEN' ) !== false ) { return 12; }
+    return preg_match( '/-(\d+)-PACK/', $sku, $m ) ? (int) $m[1] : 0;
+}
+
+/**
+ * Cena izdelka za pristajalno stran: kot noriks_bf_cena(), le da ima stran s stopnjami ('popust_kosi',
+ * npr. new-year-shirts) vecji popust pri vecjih paketih. Isto funkcijo uporabljata kartica in kosarica.
+ */
+function noriks_bf_cena_izdelka( $cena, $p ) {
+    $strani = noriks_bf_strani();
+    $slug   = noriks_bf_trenutna_stran();
+    if ( $slug === '' && function_exists( 'is_page' ) && did_action( 'wp' ) ) { $st = noriks_bf_stran(); $slug = $st['slug']; }
+    $n = ( $slug !== '' && ! empty( $strani[ $slug ]['popust_kosi'] ) ) ? noriks_bf_kosov_v_paketu( $p ) : 0;
+    if ( $n > 0 ) {
+        $pct = 0;
+        foreach ( (array) $strani[ $slug ]['popust_kosi'] as $kosov => $odst ) { if ( $n >= (int) $kosov ) { $pct = (float) $odst; } }
+        if ( $pct > 0 ) { return noriks_bf_lepa_cena( $cena, $pct, 5.5 ); }
+    }
+    return noriks_bf_cena( $cena );
+}
+
+/**
  * Ceno zniza za $pct odstotkov in jo zaokrozi na lepo ceno v slogu izhodiscne; ce bi lepa cena
  * od cilja odstopala za vec kot $odstop odstotnih tock, vrne natancno zaokrozen izracun.
  */
@@ -379,7 +407,7 @@ function noriks_bf_cart_item_data( $data, $product_id, $variation_id ) {
             $data['_noriks_bf_fiksna'] = 1;
         } else {
             $p = wc_get_product( $variation_id ? $variation_id : $product_id );
-            if ( $p ) { $data['_noriks_bf_cena'] = noriks_bf_cena( (float) $p->get_price() ); }   // cena za 1 kos; kolicinski popust se doda po kolicini v kosarici
+            if ( $p ) { $data['_noriks_bf_cena'] = noriks_bf_cena_izdelka( (float) $p->get_price(), $p ); }   // cena za 1 kos; kolicinski popust se doda po kolicini v kosarici
         }
     }
     return $data;
@@ -687,7 +715,7 @@ function noriks_bf_kartica( $p, $fiksna = 0, $barva = '' ) {
     if ( ! $orto ) {
         if ( $p->is_type( 'variable' ) ) {
             $red = (float) $p->get_variation_regular_price( 'min', true );
-            $enota = $fiksna > 0 ? (float) $fiksna : noriks_bf_cena( (float) $p->get_variation_price( 'min', false ) );
+            $enota = $fiksna > 0 ? (float) $fiksna : noriks_bf_cena_izdelka( (float) $p->get_variation_price( 'min', false ), $p );
             $akc   = (float) wc_get_price_to_display( $p, array( 'price' => $enota ) );
             $va  = $p->get_variation_attributes();
             if ( count( $va ) >= 1 && count( $va ) <= 2 ) {
