@@ -60,9 +60,9 @@ function noriks_bf_strani() {
         'christmas-boxers-packs' => array( 'naslov' => 'Vánoční akce Boxers Packs', 'tip' => 'bokserice-paketi', 'slog' => 'jelka', 'dogodek' => 'bo' ),
         'christmas-sets'    => array( 'naslov' => 'Vánoční akce Sets', 'tip' => 'kompleti', 'slog' => 'bordo', 'dogodek' => 'bo' ),
         // 16. 12. 2026 (Dejan): novoletna razprodaja majic — paketi majic, majice na kos po eni ceni ('kos'), majice + bokserice [novoletna 2026-12-16]
-        'new-year-shirts'   => array( 'naslov' => 'Novoroční výprodej Shirts', 'tip' => 'majice', 'slog' => 'zvezde', 'dogodek' => 'ny' ),
+        'new-year-shirts'   => array( 'naslov' => 'Novoroční výprodej Shirts', 'tip' => 'majice', 'slog' => 'zvezde', 'dogodek' => 'ny', 'popust' => 50 ),
         'new-year-tees'     => array( 'naslov' => 'Novoroční výprodej Tees', 'tip' => 'enojne', 'slog' => 'zvezde', 'dogodek' => 'ny', 'kos' => 129 ),
-        'new-year-sets'     => array( 'naslov' => 'Novoroční výprodej Sets', 'tip' => 'kompleti', 'slog' => 'zvezde', 'dogodek' => 'ny' ),
+        'new-year-sets'     => array( 'naslov' => 'Novoroční výprodej Sets', 'tip' => 'kompleti', 'slog' => 'zvezde', 'dogodek' => 'ny', 'popust' => 50 ),
         'xmas'              => array( 'naslov' => 'Vánoční akce', 'tip' => 'novi', 'slog' => 'sneg', 'dogodek' => 'bo' ),
         'xmas-basics'       => array( 'naslov' => 'Vánoční akce Basics', 'tip' => 'oblacila', 'slog' => 'jelka', 'dogodek' => 'bo' ),
         'xmas-combo'        => array( 'naslov' => 'Vánoční akce Combo', 'tip' => 'kombo', 'slog' => 'bordo', 'dogodek' => 'bo' ),
@@ -218,7 +218,12 @@ if ( ! defined( 'NORIKS_BF_POPUST' ) ) { define( 'NORIKS_BF_POPUST', 35 ); }   /
  * na kartici in kosarica, zato se prikazana in zaracunana cena vedno ujemata.
  */
 function noriks_bf_cena( $cena ) {
-    return noriks_bf_lepa_cena( $cena, (float) apply_filters( 'noriks_bf_popust', NORIKS_BF_POPUST ), 5.5 );
+    // stran z lastnim popustom ('popust' v noriks_bf_strani(), npr. novoletne strani): pri dodajanju velja stran iz zahteve, pri prikazu trenutna stran [novoletna-popust 2026-12-16]
+    $strani = noriks_bf_strani();
+    $slug   = noriks_bf_trenutna_stran();
+    if ( $slug === '' && function_exists( 'is_page' ) && did_action( 'wp' ) ) { $st = noriks_bf_stran(); $slug = $st['slug']; }
+    $pct = ( $slug !== '' && isset( $strani[ $slug ]['popust'] ) ) ? (float) $strani[ $slug ]['popust'] : (float) apply_filters( 'noriks_bf_popust', NORIKS_BF_POPUST );
+    return noriks_bf_lepa_cena( $cena, $pct, 5.5 );
 }
 
 /**
