@@ -114,6 +114,7 @@ global $product;
 <!-- date and countdown section -->
 
 <div class="shipping-box">
+  <?php if ( function_exists( 'noriks_praznicna_dostava' ) ) { noriks_praznicna_dostava(); } ?>
   <h2 id="shipping-window" class="shipping-title"></h2>
   <p class="shipping-sub">
     Objednejte během následujících <span id="midnight-countdown" class="countdown"></span>
