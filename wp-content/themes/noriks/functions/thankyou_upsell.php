@@ -366,14 +366,15 @@ function noriks_handle_add_upsell() {
     $quantity = max( 1, absint( $_POST['quantity'] ?? 3 ) );
     // Korak 1 ponuja samo crno majico (250) v kolicinah iz cenika. Vse drugo zavrnemo -
     // sicer bi se z rocno zahtevo dal dodati poljuben izdelek ali poljubna kolicina
-    // po ceni enega kosa. Bokseric v ponudbi ni vec (17. 11. 2026).
-    if ( $product_id !== 250 ) {
+    // po ceni enega kosa. 22. 12. 2026: crne bokserice (1x/3x/5x) vsem razen kupcem samo bokseric.
+    $s1_box_id = (int) wc_get_product_id_by_sku( 'NORIKS-BOXERS-BLACK' );   // crne bokserice: korak 1 (22. 12. 2026; 9.–21. 12. sive)
+    if ( $product_id !== 250 && $product_id !== $s1_box_id ) {
         wp_send_json_error( 'Tento produkt není v nabídce' );
     }
     if ( ! $variation_id || (int) wp_get_post_parent_id( $variation_id ) !== $product_id ) {
         wp_send_json_error( 'Neplatná varianta' );
     }
-    $qty_prices = array( 1 => 129, 3 => 329, 6 => 579 );
+    $qty_prices = ( $product_id === $s1_box_id ) ? array( 1 => 119, 3 => 357, 5 => 595 ) : array( 1 => 129, 3 => 329, 6 => 579 );
     if ( ! isset( $qty_prices[ $quantity ] ) ) {
         wp_send_json_error( 'Neplatné množství' );
     }
