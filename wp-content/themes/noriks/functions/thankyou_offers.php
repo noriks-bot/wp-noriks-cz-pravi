@@ -311,6 +311,13 @@ function noriks_ty2_card( $key, $p, $qty, $cat, $label, $price, $color = 'mix', 
     $qty  = max( 1, (int) $qty );
     $unit = noriks_ty2_unit_price( $p );
     if ( ! $unit ) { return null; }
+    // 22. 12. 2026: NORIKS-BOXERS-ORTO ima ceno kompleta (npr. 44,99) -> precrtana cena je bila 5x 44,99 = 224,95.
+    // Precrtana cena = kosi x cena posameznih crnih bokseric (kot v koraku 1).
+    if ( 'NORIKS-BOXERS-ORTO' === strtoupper( (string) $p->get_sku() ) ) {
+        $s_crne = wc_get_product( (int) wc_get_product_id_by_sku( 'NORIKS-BOXERS-BLACK' ) );
+        $s_unit = $s_crne ? noriks_ty2_unit_price( $s_crne ) : 0;
+        if ( $s_unit > 0 ) { $unit = $s_unit; }
+    }
 
     $old = round( $unit * $qty, 2 );
     $new = ( $price === '' || $price === null ) ? round( $old * 0.5, 2 ) : round( (float) $price, 2 );
