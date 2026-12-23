@@ -18,6 +18,7 @@
  *   /christmas-sets/          kompleti majice + bokserice z bozicnim znizanjem (9. 12. 2026)
  *   /new-year-top9/, /new-year-all/  novoletni kopiji /christmas-top9/ in /christmas/ (21. 12. 2026)
  *   /new-year-boxers/         paketi bokseric z novoletnim znizanjem 20 % (23. 12. 2026)
+ *   /new-year-boxers-single/  posamezne bokserice po eni ceni za kos (EUR 7,99) (23. 12. 2026)
  *
  * Po vzoru fitocanin.com/pages/black-friday-2026: temen hero, tekoci trak, kartice
  * z redno ceno, BF popustom in koncno ceno. Cen NE spreminjamo — stran prikaze
@@ -67,6 +68,8 @@ function noriks_bf_strani() {
         'new-year-sets'     => array( 'naslov' => 'Novoroční výprodej Sets', 'tip' => 'kompleti', 'slog' => 'zvezde', 'dogodek' => 'ny', 'popust' => 50 ),
         // 23. 12. 2026 (Dejan): novoletna stran paketov bokseric, le malo znizana (20 % namesto bozicnih 35 %) [novoletna-bokserice 2026-12-23]
         'new-year-boxers'   => array( 'naslov' => 'Novoroční výprodej Boxers', 'tip' => 'bokserice-paketi', 'slog' => 'zvezde', 'dogodek' => 'ny', 'popust' => 20 ),
+        // 23. 12. 2026 (Dejan): novoletna stran posameznih bokseric po 199 za kos ('kos_box'); majici na isti strani po ceni new-year-tees [novoletna-bokserice-b 2026-12-23]
+        'new-year-boxers-single' => array( 'naslov' => 'Novoroční výprodej Boxers Single', 'tip' => 'bokserice-kos', 'slog' => 'zvezde', 'dogodek' => 'ny', 'kos' => 129, 'kos_box' => 199 ),
         // 21. 12. 2026 (Dejan): novoletni kopiji strani /christmas-top9/ in /christmas/ — isti izdelki, vrstni red, cene in kartice kot na bozicnih; novoleten videz, besedila brez daril in bozica [novoletna-top9-all 2026-12-21]
         'new-year-top9'     => array( 'naslov' => 'Novoroční výprodej Top 9', 'tip' => 'top9', 'slog' => 'zvezde', 'dogodek' => 'ny' ),
         'new-year-all'      => array( 'naslov' => 'Novoroční výprodej', 'tip' => 'vse', 'slog' => 'zvezde', 'dogodek' => 'ny' ),
@@ -334,6 +337,11 @@ function noriks_bf_je_enojna( $p ) {
 
 /** Cena za kos na strani enojnih bokseric (/christmas-boxers/), v valuti trga. [bozic-bokserice 2026-12-09] */
 function noriks_bf_kos_cena_bokserice() {
+    // stran z lastno ceno za kos bokseric ('kos_box', npr. new-year-boxers-single): pri dodajanju velja stran iz zahteve, pri prikazu trenutna stran [novoletna-bokserice-b 2026-12-23]
+    $strani = noriks_bf_strani();
+    $slug   = noriks_bf_trenutna_stran();
+    if ( $slug === '' && function_exists( 'is_page' ) && did_action( 'wp' ) ) { $st = noriks_bf_stran(); $slug = $st['slug']; }
+    if ( $slug !== '' && isset( $strani[ $slug ]['kos_box'] ) ) { return (float) $strani[ $slug ]['kos_box']; }
     return (float) apply_filters( 'noriks_bf_kos_cena_bokserice', 149 );
 }
 /** Ali je izdelek enojna bokserica (vsaka barva svoj izdelek: NORIKS-BOXERS-BLACK, -BLUE ...; ne UPSELL in ne ORTO strani ponudb). */
@@ -1065,6 +1073,18 @@ function noriks_bf_paketi_bokseric() {
     $sk  = $sid ? noriks_bf_kartica( wc_get_product( $sid ) ) : null;
     foreach ( array_slice( noriks_bf_oblacila( array( 'majice', 'majica-darila' ) ), 0, $sk ? 3 : 4 ) as $k ) { $izbrani[] = $k; }
     if ( $sk ) { $sk['vrsta'] = -1; $izbrani[] = $sk; }
+    // 23. 12. 2026 (Dejan): na /new-year-boxers/ v prazni mesti za SlabProofom se 3-paket in 6-paket majic (najbolj prodajana, ki se nista na strani) [novoletna-bokserice-b 2026-12-23]
+    $st_ny = noriks_bf_stran();
+    if ( isset( $st_ny['slug'] ) && 'new-year-boxers' === $st_ny['slug'] ) {
+        $ze = array();
+        foreach ( $izbrani as $k ) { $ze[ $k['p']->get_id() ] = true; }
+        $dodaj = array( 3 => null, 6 => null );
+        foreach ( noriks_bf_oblacila( array( 'majice', 'majica-darila' ) ) as $k ) {
+            $n = noriks_bf_kosov_v_paketu( $k['p'] );
+            if ( array_key_exists( $n, $dodaj ) && null === $dodaj[ $n ] && empty( $ze[ $k['p']->get_id() ] ) ) { $dodaj[ $n ] = $k; }
+        }
+        foreach ( $dodaj as $k ) { if ( $k ) { $izbrani[] = $k; } }
+    }
     return $izbrani;
 }
 
