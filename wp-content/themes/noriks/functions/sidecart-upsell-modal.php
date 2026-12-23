@@ -299,8 +299,8 @@ function noriks_upsell_modal_markup() {
             letter-spacing: 0.3px;
         }
         .noriks-attr-options {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid; /* 22. 12. 2026: 4 v vrsti (S–5XL = 2 enaki vrsti) */
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
         }
         .noriks-attr-btn {
