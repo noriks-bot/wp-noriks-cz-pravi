@@ -183,7 +183,7 @@ get_header(); ?>
     <a class="collection-card" href="/cz/product-category/tricka/">
       <div class="collection-card__media">
         <img
-          src="<?php echo get_template_directory_uri(); ?>/img/noriks-majice.jpeg"
+          src="<?php echo get_template_directory_uri(); ?>/img/noriks-majice.jpeg?v=20261223f"
           alt="Crew neck t-shirt"
         />
       </div>

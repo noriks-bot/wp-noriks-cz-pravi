@@ -5,7 +5,7 @@
  * Struktura, razredi in poti so enaki kot na HR; razlikuje se samo besedilo.
  * Mediji: img/majica, img/majica-videos, img/majica-icons, img/majica-barve.
  */
-$mj_ver = '?v=20261028d';
+$mj_ver = '?v=20261223f';
 $mj_img = get_template_directory_uri() . '/img/majica/';
 $mj_vid = get_template_directory_uri() . '/img/majica-videos/';
 $mj_ico = get_template_directory_uri() . '/img/majica-icons/';
